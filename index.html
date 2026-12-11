@@ -608,6 +608,7 @@ p::first-letter,li::first-letter,td::first-letter,dd::first-letter,figcaption::f
 /* Fondo general: cerveza servida con espuma, como los cuadros de Cifras clave */
 html { background: #3a1c07; }
 body::before { background: linear-gradient(90deg, rgba(36,19,10,.55), rgba(36,19,10,.25)), url(img/b_chorro.webp) center / cover no-repeat !important; }
+.aud h4.g2 { margin-top: 16px; }
 </style>
 </head>
 <body>
@@ -694,7 +695,7 @@ body::before { background: linear-gradient(90deg, rgba(36,19,10,.55), rgba(36,19
   </aside>
 </div>
 
-<script src="datos.js?v=20"></script>
+<script src="datos.js?v=23"></script>
 <script>
 (() => {
   const D = window.TA_DATA, R = D.diario, CA = D.campanas;
@@ -803,7 +804,7 @@ body::before { background: linear-gradient(90deg, rgba(36,19,10,.55), rgba(36,19
     return `<div class="ch" style="--cc:${c.col}"><h4>${esc(c.nombre)}<small>${rg(c.desde, c.hasta)} · objetivo ${c.objetivo.toLowerCase()}</small></h4><div class="kv">${rows.map(([a, b]) => `<span>${a}</span><b class="num">${b}</b>`).join('')}</div></div>`; };
 
   const build = (e) => { const p = e.id, g = p === 'global', cs = campsOf(p), root = document.getElementById('blk-' + p), multi = cs.length > 1;
-    const sh = (c) => c.nombre.split('· ')[1] || c.nombre, copts = (all) => (multi ? [['todas', all]] : []).concat(cs.map((c) => [c.id, sh(c)]));
+    const sh = (c) => (c.nombre.split('· ')[1] || c.nombre).replace(/^Recap concierto /, 'Recap ').replace(/^Dinámica concierto /, 'Dinámica ').replace(/^Concierto /, '').replace(/Romeo Santos y Prince Royce/, 'Romeo y Prince'), copts = (all) => (multi ? [['todas', all]] : []).concat(cs.map((c) => [c.id, sh(c)]));
     root.innerHTML = (g ? '' : `<div class="blk-t" id="${p}-met" style="--c:${e.c}">Métricas por campaña <small>${multi ? 'cada campaña por separado; el alcance no se suma entre campañas' : e.nombre}</small></div>
       <div class="ch-tiles${cs.length === 5 ? ' n5' : ''}" style="--n:${cs.length <= 4 ? cs.length : 3}">${cs.map(chTile).join('')}</div>`) + `
       <section class="card" id="${p}-cre"><div class="blk-t" style="--c:${e.c}">Creativos · ${e.nombre}</div><div class="ctl" style="margin-top:10px">${g ? 'Activación' : 'Campaña'} ${g ? segHTML('cre', [['todas', 'Todas']].concat(ET.slice(1).map((x) => [x.id, x.nombre])), 'todas') : segHTML('cre', copts('Todas'), multi ? 'todas' : cs[0].id)}</div><p class="sub" data-x="cre-sub"></p><div class="cres" data-x="cres"></div><p class="more" data-x="cre-more"></p></section>
@@ -872,15 +873,20 @@ body::before { background: linear-gradient(90deg, rgba(36,19,10,.55), rgba(36,19
     const tg = mo.querySelector('.cre-tog'); if (tg) tg.onclick = () => { st.creAll = !st.creAll; drawCre(st); if (!st.creAll) st.q('cres').scrollIntoView({ block: 'nearest' }); }; };
 
   // Audiencia: una campaña = distribución de su alcance; varias = distribución de impresiones
-  const drawAud = (st) => { const v = st.aud, one = v !== 'todas', cs = one ? [CB[v]] : st.cs, idx = one ? 1 : 2, col = one ? CB[v].col : st.e.c;
-    const agg = (dim) => { const o = {}; cs.forEach((c) => (((D.audiencia[c.id] || {})[dim]) || []).forEach((x) => { o[x[0]] = (o[x[0]] || 0) + x[idx]; })); return Object.entries(o); };
-    st.q('aud-sub').textContent = one ? `${CB[v].nombre}: distribución del alcance por segmento.` : 'Distribución de impresiones de todas las campañas (el alcance no se suma entre campañas).';
+  const drawAud = (st) => { const v = st.aud || 'todas', one = v !== 'todas', cs = one ? [CB[v]] : st.cs, col = one ? CB[v].col : st.e.c;
+    const idx = one ? 1 : 2, src = cs.map((c) => D.audiencia[c.id] || {});
+    const agg = (dim) => { const o = {}; src.forEach((a) => ((a[dim]) || []).forEach((x) => { o[x[0]] = (o[x[0]] || 0) + x[idx]; })); return Object.entries(o); };
+    const aggI = (dim, n) => { const o = {}; src.forEach((a) => ((a[dim]) || []).forEach((x) => { o[x[0]] = (o[x[0]] || 0) + x[n]; })); return o; };
+    const RN = (k) => k.replace('Región Autónoma del Atlántico Norte', 'Caribe Norte (RACCN)').replace('Región Autónoma del Atlántico Sur', 'Caribe Sur (RACCS)');
+    st.q('aud-sub').innerHTML = one ? `${esc(CB[v].nombre)}: distribución del alcance por segmento.` : 'Distribución de impresiones de todas las campañas (el alcance no se suma entre campañas).';
     const gen = agg('genero').filter(([k]) => k !== 'unknown'), gt = gen.reduce((s, [, x]) => s + x, 0), GN = { female: 'Mujeres', male: 'Hombres' }, GCOL = { female: 'var(--red)', male: 'var(--green-l)' };
     const edad = agg('edad').filter(([k]) => k !== 'Unknown' && k !== 'unknown').sort((a, b) => a[0].localeCompare(b[0])), et = edad.reduce((s, [, x]) => s + x, 0), em = Math.max(...edad.map(([, x]) => x));
     const reg = agg('region').filter(([k]) => k !== 'Unknown').sort((a, b) => b[1] - a[1]), rt = reg.reduce((s, [, x]) => s + x, 0), top = reg.slice(0, 7), rm = top.length ? top[0][1] : 1;
-    st.q('aud').innerHTML = `<div><h4>Género</h4><div class="gbar">${gen.map(([k, x]) => `<i style="width:${x / gt * 100}%;background:${GCOL[k]}"></i>`).join('')}</div><div class="gl">${gen.map(([k, x]) => `<div><i style="background:${GCOL[k]}"></i><span>${GN[k] || k}</span><b class="num">${F.pct(x / gt)}</b></div>`).join('')}</div></div>
+    st.q('aud').innerHTML = `<div><h4>Género</h4><div class="gbar">${gen.map(([k, x]) => `<i style="width:${x / gt * 100}%;background:${GCOL[k]}"></i>`).join('')}</div><div class="gl">${gen.map(([k, x]) => `<div><i style="background:${GCOL[k]}"></i><span>${GN[k] || k}</span><b class="num">${F.pct(x / gt)}</b></div>`).join('')}</div>${(() => { const gi = aggI('genero', 3), gc = aggI('genero', 4), ks = gen.map(([k]) => k), it = ks.reduce((t, k) => t + (gi[k] || 0), 0), ct = ks.reduce((t, k) => t + (gc[k] || 0), 0);
+        const blk = (h, o, t) => t ? `<h4 class="g2">${h}</h4><div class="gbar">${ks.map((k) => `<i style="width:${(o[k] || 0) / t * 100}%;background:${GCOL[k]}"></i>`).join('')}</div><div class="gl">${ks.map((k) => `<div><i style="background:${GCOL[k]}"></i><span>${GN[k] || k}</span><b class="num">${F.pct((o[k] || 0) / t)}</b></div>`).join('')}</div>` : '';
+        return blk('Interacciones por género', gi, it) + blk('Comentarios por género', gc, ct); })()}</div>
       <div><h4>Edad</h4><div class="rows">${edad.map(([k, x]) => `<div class="hb" style="--c:${col}"><span>${k}</span><div><i style="width:${x / em * 100}%"></i></div><b class="num">${F.pct(x / et)}</b></div>`).join('')}</div></div>
-      <div><h4>Departamento · top 7</h4><div class="rows">${top.map(([k, x]) => `<div class="hb" style="--c:${col}"><span>${esc(k)}</span><div><i style="width:${x / rm * 100}%"></i></div><b class="num">${F.pct(x / rt)}</b></div>`).join('')}</div></div>`; };
+      <div><h4>Departamento · top 7</h4><div class="rows">${top.map(([k, x]) => `<div class="hb" style="--c:${col}"><span>${esc(RN(k))}</span><div><i style="width:${x / rm * 100}%"></i></div><b class="num">${F.pct(x / rt)}</b></div>`).join('')}</div></div>`; };
 
   const drawTabla = (st) => { const rs = sel(st.e.id, st.det).sort((a, b) => b.fecha.localeCompare(a.fecha) || a.campana.localeCompare(b.campana)), K = [['Interacciones', 'interacciones'], ['Comentarios', 'comentarios'], ['Clics', 'clics'], ['Reproducciones', 'reproducciones']];
     const tr = (r, tot) => `<tr class="${tot ? 'tot' : ''}"><td>${tot ? 'Total' : F.fecha(r.fecha)}</td><td>${tot ? '' : esc(CB[r.campana].nombre)}</td><td class="num">${tot ? '—' : F.int(r.alcance)}</td><td class="num">${F.int(r.impresiones)}</td>${K.map(([, k]) => `<td class="num">${F.int(r[k] || 0)}</td>`).join('')}<td class="num">${F.usd(r.costo)}</td><td class="num">${F.usd(r.impresiones ? r.costo / r.impresiones * 1000 : 0)}</td></tr>`;
