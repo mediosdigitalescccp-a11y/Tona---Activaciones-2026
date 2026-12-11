@@ -36,6 +36,32 @@ for r in raw[1:]:
         if G(r, i) and G(r, i + 1):
             k = re.sub(r' Department$', '', r[i]); a = aud.setdefault(r[i + 1], {'genero': {}, 'edad': {}, 'region': {}})
             a[dim][k] = [f(G(r, i + 2)), f(G(r, i + 3)), f(G(r, i + 4))]
+# Recaps de conciertos pautados dentro de los boosts de agosto y octubre: se separan por anuncio y pasan a Conciertos.
+# Inversión y alcance por anuncio tomados del Administrador de anuncios (la hoja no trae costo ni alcance único por anuncio).
+RECAP = [
+    (r'RECAP_CONCIERTO', 'CCN_TOÑA_ENG_RECAP_CONCIERTO_ROMEO_PRINCE_2026', 'Recap concierto Romeo Santos y Prince Royce', 93537, {'BOOST_IG_RECAP_CONCIERTO': 46.85, 'BOOST_FB_RECAP_CONCIERTO': 100.03}),
+    (r'RECAP[_ ]BEELE', 'CCN_TOÑA_ENG_RECAP_CONCIERTO_BEELE_2026', 'Recap concierto Beéle', 85905, {'BOOST_FB_RECAP_BEELE': 87.75, 'BOOST_IG_RECAP BEELE': 112.06}),
+]
+def recap(ad):
+    for pat, cid, nom, alc, gasto in RECAP:
+        if re.search(pat, ad): return cid, gasto.get(ad, 0)
+    return None, 0
+adimp = collections.Counter()
+for r in raw[1:]:
+    if G(r, 16) and G(r, 17) and recap(r[18])[0]: adimp[r[18]] += f(G(r, 21))
+vd = collections.OrderedDict()
+for r in raw[1:]:
+    if not (G(r, 16) and G(r, 17)): continue
+    cid, gasto = recap(r[18])
+    if not cid: continue
+    imp = f(G(r, 21)); costo = gasto * imp / adimp[r[18]] if adimp[r[18]] else 0
+    o = vd.setdefault((r[16], cid), {'fecha': r[16], 'campana': cid, 'grupo': 'conciertos', 'alcance': 0, 'impresiones': 0, 'interacciones': 0, 'clics': 0, 'comentarios': 0, 'costo': 0, 'reproducciones': 0, 'reacciones': 0, 'thruplay': 0})
+    o['alcance'] = max(o['alcance'], f(G(r, 20))); o['impresiones'] += imp; o['interacciones'] += f(G(r, 22)); o['comentarios'] += f(G(r, 24)); o['costo'] += costo
+    for d in diario:
+        if d['fecha'] == r[16] and d['campana'] == r[17]:
+            d['impresiones'] -= imp; d['interacciones'] -= f(G(r, 22)); d['comentarios'] -= f(G(r, 24)); d['costo'] -= costo
+    cre[(r[17], r[18])]['campana'] = cid
+diario += list(vd.values())
 camps = {}
 for d in diario:
     o = camps.setdefault(d['campana'], {'id': d['campana'], 'grupo': d['grupo'], 'nombre': corto(d['campana']), 'objetivo': OBJ(d['campana']), 'desde': d['fecha'], 'hasta': d['fecha'], 'dias': set()})
@@ -43,6 +69,8 @@ for d in diario:
 for c, o in camps.items():
     o['dias'] = len(o['dias'])
     g = aud.get(c, {}).get('genero', {}); o['alcance'] = sum(v[0] for v in g.values())  # alcance único de la campaña (cada usuario tiene un solo género)
+    for pat, cid, nom, alc, gasto in RECAP:
+        if c == cid: o['nombre'] = nom; o['alcance'] = alc; o['parcial'] = True
 cl = sorted(camps.values(), key=lambda o: o['desde'])
 A = {c: {k: sorted(([n] + v for n, v in d.items()), key=lambda x: -x[1]) for k, d in a.items()} for c, a in aud.items()}
 fechas = sorted({d['fecha'] for d in diario})

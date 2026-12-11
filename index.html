@@ -491,6 +491,7 @@ details.notes summary { color: #fff; }
       <li>El alcance diario no se suma entre días. Tasa de interacción = interacciones ÷ impresiones.</li>
       <li>Audiencia de una campaña: distribución de su alcance. Audiencia de una activación con varias campañas o del global: distribución de impresiones.</li>
       <li>Inversión = costo en plataforma, en USD, sin comisión de agencia ni IVA.</li>
+      <li>Recaps de conciertos: los anuncios de recap de Romeo Santos y Prince Royce (24–31 ago) y de Beéle (27 oct–1 nov) se pautaron dentro de los boosts de contenido de agosto y octubre; se muestran en Conciertos con sus impresiones, interacciones y comentarios por anuncio, y se descuentan de esos boosts. Su inversión y su alcance vienen del Administrador de anuncios; el alcance es el del anuncio de mayor alcance (Facebook o Instagram). Reacciones, clics y reproducciones no están disponibles por anuncio.</li>
     </ul>
   </details>
   <footer class="foot"><div class="conf"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.2" fill="none" stroke="#e8622c" stroke-width="2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" fill="none" stroke="#e8622c" stroke-width="2"/><circle cx="12" cy="15.5" r="1.4" fill="#e8622c"/></svg><p><b>Documento confidencial</b> · Elaborado por CCCP UM Nicaragua para Toña. Prohibida su distribución sin autorización.</p></div></footer>
@@ -519,7 +520,7 @@ details.notes summary { color: #fff; }
   </aside>
 </div>
 
-<script src="datos.js?v=4"></script>
+<script src="datos.js?v=5"></script>
 <script>
 (() => {
   const D = window.TA_DATA, R = D.diario, CA = D.campanas;
@@ -529,7 +530,7 @@ details.notes summary { color: #fff; }
     { id: 'astro', nombre: 'Astro Awards', c: 'var(--e2)', n: '2', txt: 'Premiación Astro Awards y el boost de su contenido' },
     { id: 'cerveza', nombre: 'Día de la Cerveza', c: 'var(--e3)', n: '3', txt: 'Celebración del Día Internacional de la Cerveza' },
     { id: 'sabor', nombre: 'Toña Sabor', c: 'var(--e4)', n: '4', txt: 'Ruta gastronómica Toña Sabor en Granada, Masaya y León' },
-    { id: 'conciertos', nombre: 'Conciertos', c: 'var(--e5)', n: '5', txt: 'Conciertos de Romeo Santos y Prince Royce y de Ozuna con Toña' }
+    { id: 'conciertos', nombre: 'Conciertos', c: 'var(--e5)', n: '5', txt: 'Conciertos de Romeo Santos y Prince Royce, Ozuna y Beéle con Toña, con sus recaps' }
   ];
   const GC = Object.fromEntries(ET.map((e) => [e.id, e.c]));
   const PAL = ['#2fae5b', '#f2b40f', '#3d8fe0', '#e8622c', '#b06ad9'];
@@ -584,7 +585,7 @@ details.notes summary { color: #fff; }
     const bestEng = [...eng].sort((a, b) => er(b) - er(a))[0];
     const sabor = campsOf('sabor'), DEPC = { Granada: 'Granada', Masaya: 'Masaya', León: 'León' };
     const loc = sabor.map((c) => { const city = c.nombre.split('· ')[1], reg = (D.audiencia[c.id] || {}).region || [], tot = reg.reduce((s, x) => s + x[1], 0), own = reg.find((x) => x[0].startsWith(DEPC[city] || city)); return { city, sh: own && tot ? own[1] / tot : 0 }; }).sort((a, b) => b.sh - a.sh);
-    const cer = campsOf('cerveza')[0], cerT = TC(cer), cons = campsOf('conciertos'), con = cons.find((c) => /Ozuna/.test(c.nombre)) || cons[0], rsp = cons.find((c) => c !== con) || con;
+    const cer = campsOf('cerveza')[0], cerT = TC(cer), cons = campsOf('conciertos'), con = cons.find((c) => /Ozuna/.test(c.nombre)) || cons[0], rsp = cons.find((c) => /^Concierto Romeo/.test(c.nombre)) || con, recs = cons.filter((c) => c.parcial);
     const ageSh = (c, k) => { const a = ((D.audiencia[c.id] || {}).edad || []).filter((x) => x[0] !== 'Unknown'), t = a.reduce((s, x) => s + x[1], 0), v = a.find((x) => x[0] === k); return v && t ? v[1] / t : 0; };
     const allAge = {}; CA.forEach((c) => ((D.audiencia[c.id] || {}).edad || []).forEach(([k, , i]) => { if (k !== 'Unknown') allAge[k] = (allAge[k] || 0) + i; }));
     const ages = Object.entries(allAge).sort((a, b) => b[1] - a[1]), at = ages.reduce((s, x) => s + x[1], 0), y18 = (allAge['18-24'] || 0) / at;
@@ -593,7 +594,7 @@ details.notes summary { color: #fff; }
       ['Conversación', 'var(--red)', `Las campañas de interacción y Always On logran una tasa de <b>${F.pct2(erOf(eng))}</b>, frente a ${F.pct2(erOf(rch))} de las de alcance. ${esc(bestEng.nombre)} lidera con <b>${F.pct2(er(bestEng))}</b>.`, 'Sostener el boost de contenido mes a mes para alimentar la comunidad y reforzarlo con las piezas que más conversación generan.'],
       ['Orgullo local', 'var(--e4)', `Toña Sabor conecta con cada ciudad: en ${loc.map((x) => `${x.city} <b>${F.pct(x.sh)}</b>`).join(', ')} del alcance de su campaña está en el propio departamento.`, 'Llevar Toña Sabor a nuevos departamentos con pauta segmentada por zona y contenido de su gastronomía.'],
       ['Fechas de marca', 'var(--e3)', `El Día de la Cerveza llegó a <b>${F.int(cer.alcance)}</b> usuarios en ${cerT.dias} días con <b>${F.usd(cerT.costo)}</b> de inversión. Las efemérides cerveceras son un momento natural para la marca.`, 'Incluir el Día de la Cerveza en el calendario anual con piezas propias y una promoción que impulse la compra.'],
-      ['Música y entretenimiento', 'var(--e5)', `El concierto de Romeo Santos y Prince Royce llegó a <b>${F.int(rsp.alcance)}</b> usuarios. La dinámica de Ozuna logró una tasa de interacción de <b>${F.pct1(er(con))}</b>, con ${F.pct(ageSh(con, '18-24'))} de jóvenes de 18 a 24 años, frente a ${F.pct(y18)} en el total de activaciones.`, 'Usar los conciertos para conectar con la audiencia joven, con contenido antes, durante y después del evento.'],
+      ['Música y entretenimiento', 'var(--e5)', `El concierto de Romeo Santos y Prince Royce llegó a <b>${F.int(rsp.alcance)}</b> usuarios. La dinámica de Ozuna logró una tasa de interacción de <b>${F.pct1(er(con))}</b>, con ${F.pct(ageSh(con, '18-24'))} de jóvenes de 18 a 24 años, frente a ${F.pct(y18)} en el total de activaciones. Los recaps de Romeo Santos y Prince Royce y de Beéle suman <b>${F.int(recs.reduce((x, c) => x + TC(c).inter, 0))}</b> interacciones.`, 'Usar los conciertos para conectar con la audiencia joven, con contenido antes, durante y después del evento.'],
       ['Audiencia', 'var(--gold)', `El público de <b>${ages[0][0]}</b> años concentra el ${F.pct(ages[0][1] / at)} de las impresiones, seguido de <b>${ages[1][0]}</b> (${F.pct(ages[1][1] / at)}). Es el núcleo de consumo de la marca en todas las activaciones.`, 'Mantener a este público como base y abrir piezas específicas para quienes recién cumplen la mayoría de edad.']
     ];
     document.getElementById('exec-side').innerHTML = '<small>Cifras clave</small>' + [[F.M(G.imp), 'impresiones totales'], [F.M(G.alc), 'alcance promedio por campaña'], [F.M(G.inter), 'interacciones'], [String(CA.length), 'campañas en 5 activaciones']].map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('');
@@ -619,7 +620,7 @@ details.notes summary { color: #fff; }
       <nav class="camp-nav" aria-label="Secciones de ${e.nombre}"><a href="#${e.id}-met">Métricas por campaña</a><a href="#${e.id}-cre">Creativos</a><a href="#${e.id}-ent">Entrega diaria</a><a href="#${e.id}-gra">Gráficos</a><a href="#${e.id}-aud">Audiencia</a><a href="#${e.id}-det">Detalle diario</a></nav>`; };
 
   const chTile = (c) => { const t = TC(c), cc = GC[c.grupo];
-    const rows = [['Alcance', F.int(c.alcance)], ['Frecuencia', F.d2(t.imp / c.alcance)], ['Impresiones', F.int(t.imp)], ['Inversión', F.usd(t.costo)], ['CPM', F.usd(t.costo / t.imp * 1000)], ['Interacciones', F.int(t.inter)], ['Tasa de interacción', F.pct2(t.inter / t.imp)], ['Reacciones', F.int(t.reac)], ['Comentarios', F.int(t.com)], ['Clics', F.int(t.clics)], ['Reproducciones de video', F.int(t.repro)], ['Días con pauta', F.int(t.dias)]];
+    const rows = [['Alcance', F.int(c.alcance)], ['Frecuencia', F.d2(t.imp / c.alcance)], ['Impresiones', F.int(t.imp)], ['Inversión', F.usd(t.costo)], ['CPM', F.usd(t.costo / t.imp * 1000)], ['Interacciones', F.int(t.inter)], ['Tasa de interacción', F.pct2(t.inter / t.imp)], ['Reacciones', c.parcial ? '—' : F.int(t.reac)], ['Comentarios', F.int(t.com)], ['Clics', c.parcial ? '—' : F.int(t.clics)], ['Reproducciones de video', c.parcial ? '—' : F.int(t.repro)], ['Días con pauta', F.int(t.dias)]];
     return `<div class="ch" style="--cc:${c.col}"><h4>${esc(c.nombre)}<small>${rg(c.desde, c.hasta)} · objetivo ${c.objetivo.toLowerCase()}</small></h4><div class="kv">${rows.map(([a, b]) => `<span>${a}</span><b class="num">${b}</b>`).join('')}</div></div>`; };
 
   const build = (e) => { const p = e.id, g = p === 'global', cs = campsOf(p), root = document.getElementById('blk-' + p), multi = cs.length > 1;
