@@ -40,6 +40,7 @@ for r in raw[1:]:
 # Inversión y alcance por anuncio tomados del Administrador de anuncios (la hoja no trae costo ni alcance único por anuncio).
 RECAP = [
     (r'RECAP_CONCIERTO', 'CCN_TOÑA_ENG_RECAP_CONCIERTO_ROMEO_PRINCE_2026', 'Recap concierto Romeo Santos y Prince Royce', 93537, {'BOOST_IG_RECAP_CONCIERTO': 46.85, 'BOOST_FB_RECAP_CONCIERTO': 100.03}),
+    (r'DINAMICA_ROMEO', 'CCN_TOÑA_ENG_DINAMICA_ROMEO_PRINCE_2026', 'Dinámica concierto Romeo Santos y Prince Royce', 90792, {'BOOST_IG_DINAMICA_ROMEO': 87.10, 'BOOST_FB_DINAMICA_ROMEO': 62.89}),
     (r'RECAP[_ ]BEELE', 'CCN_TOÑA_ENG_RECAP_CONCIERTO_BEELE_2026', 'Recap concierto Beéle', 85905, {'BOOST_FB_RECAP_BEELE': 87.75, 'BOOST_IG_RECAP BEELE': 112.06}),
 ]
 def recap(ad):
