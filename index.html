@@ -453,7 +453,8 @@ details.notes summary { color: #fff; }
 <style id="tema-activaciones">
 /* Tema Activaciones 2026: cerveza dorada, espuma, luces ámbar y madera */
 :root { --e1: #0b7a3a; --e2: #c8202f; --e3: #e39a00; --e4: #13808f; --e5: #e0621f; --green: #c4700a; --green-d: #8a3d05; --gold: #f2b705; --amber: #e08a00; --amber-d: #8a3d05; --brown: #24130a; --ink: #2b1a0e; }
-body { color: var(--ink); background: linear-gradient(180deg, #f3dfae, #ecd093) fixed; }
+body { color: var(--ink); background: transparent; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(255,248,228,.55) 0%, rgba(250,214,110,.62) 30%, rgba(246,196,70,.66) 100%), url(img/b_fondo.webp) center top / cover no-repeat; }
 
 .nav { background: linear-gradient(90deg, #1d0f06, #3a1d08); border-bottom: 3px solid var(--amber); }
 .nav a.on { background: var(--gold); color: var(--brown); }
@@ -586,7 +587,7 @@ details.notes summary { color: var(--amber-d); }
 <style>*{-webkit-hyphens:none!important;-ms-hyphens:none!important;hyphens:none!important}.jx{text-align:justify!important}
 /* Inicio de cada texto en mayúscula */
 p::first-letter,li::first-letter,td::first-letter,dd::first-letter,figcaption::first-letter,h1::first-letter,h2::first-letter,h3::first-letter,h4::first-letter,h5::first-letter,button::first-letter,label::first-letter,div::first-letter,span::first-letter,a::first-letter,b::first-letter,small::first-letter,em::first-letter{text-transform:uppercase}</style>
-<style>html{background:#f3dfae}</style>
+<style>html{background:#f4c43a}</style>
 </head>
 <body>
 <nav class="nav" aria-label="Secciones">
@@ -672,7 +673,7 @@ p::first-letter,li::first-letter,td::first-letter,dd::first-letter,figcaption::f
   </aside>
 </div>
 
-<script src="datos.js?v=13"></script>
+<script src="datos.js?v=14"></script>
 <script>
 (() => {
   const D = window.TA_DATA, R = D.diario, CA = D.campanas;
@@ -839,7 +840,7 @@ p::first-letter,li::first-letter,td::first-letter,dd::first-letter,figcaption::f
     if (st.creFor !== v) { st.creAll = false; st.creFor = v; }
     const top = st.creAll ? pool : pool.slice(0, 10), box = st.q('cres');
     st.q('cre-sub').textContent = 'Anuncios de Meta ordenados por impresiones.';
-    box.innerHTML = top.map((r, i) => { const c = CB[r.campana], nt = NET(r.anuncio); return `<article class="cre"><div class="thumb mt"><div class="ph big">${esc(c.nombre)}</div>${r.img ? `<span class="bgi" style="background-image:url('${r.img}')"></span><img class="fg" src="${r.img}" alt="Creativo ${esc(r.anuncio)}" loading="lazy" onerror="this.previousElementSibling&&this.previousElementSibling.remove();this.remove()">` : ''}<span class="rank">#${i + 1}</span><span class="net" style="--n:${nt[1]}">${nt[0]}</span></div><div class="cre-body"><div class="cre-name">${esc(r.anuncio)}<span class="cre-camp">${esc(c.nombre)}</span></div><div><span>Impresiones</span><b class="num">${F.M(r.impresiones)}</b></div><div><span>Interacciones</span><b class="num">${F.int(r.interacciones)}</b></div><div><span>Fechas</span><b>${rg(r.desde, r.hasta)}</b></div></div></article>`; }).join('');
+    box.innerHTML = top.map((r, i) => { const c = CB[r.campana], nt = NET(r.anuncio); return `<article class="cre"><div class="thumb mt"><div class="ph big">${esc(c.nombre)}</div>${r.img ? `<span class="bgi" style="background-image:url('${r.img}')"></span><img class="fg" src="${r.img}" alt="Creativo ${esc(r.anuncio)}" loading="lazy" onerror="this.previousElementSibling&&this.previousElementSibling.remove();this.remove()">` : ''}<span class="rank">#${i + 1}</span><span class="net" style="--n:${nt[1]}">${nt[0]}</span></div><div class="cre-body"><div class="cre-name">${esc(r.anuncio)}<span class="cre-camp">${esc(c.nombre)}</span></div><div><span>Impresiones</span><b class="num">${F.M(r.impresiones)}</b></div><div><span>Interacciones</span><b class="num">${F.int(r.interacciones)}</b></div>${r.comentarios >= 50 ? `<div><span>Comentarios</span><b class="num">${F.int(r.comentarios)}</b></div>` : ''}<div><span>Fechas</span><b>${rg(r.desde, r.hasta)}</b></div></div></article>`; }).join('');
     fitCres(box); box.classList.toggle('solo', box.children.length === 1);
     const mo = st.q('cre-more'); mo.innerHTML = pool.length > 10 ? `${st.creAll ? `Se muestran los ${pool.length} creativos.` : `Se muestran los 10 principales de ${pool.length}.`} <button type="button" class="cre-tog">${st.creAll ? 'Ver menos' : `Ver todos (${pool.length - 10} más)`}</button>` : '';
     const tg = mo.querySelector('.cre-tog'); if (tg) tg.onclick = () => { st.creAll = !st.creAll; drawCre(st); if (!st.creAll) st.q('cres').scrollIntoView({ block: 'nearest' }); }; };
