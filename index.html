@@ -609,6 +609,8 @@ p::first-letter,li::first-letter,td::first-letter,dd::first-letter,figcaption::f
 html { background: #3a1c07; }
 body::before { background: linear-gradient(90deg, rgba(36,19,10,.55), rgba(36,19,10,.25)), url(img/b_chorro.webp) center / cover no-repeat !important; }
 .aud h4.g2 { margin-top: 16px; }
+.exec, .exec[style] { padding-left: 3.5% !important; padding-right: 3.5% !important; }
+.exec-side { display: none !important; }
 </style>
 </head>
 <body>
@@ -640,7 +642,7 @@ body::before { background: linear-gradient(90deg, rgba(36,19,10,.55), rgba(36,19
 
   <header class="camp-h" id="global" style="--c:var(--green-l)"></header>
     <section class="tiles t3" id="tiles" aria-label="Alcance e interacción"></section>
-  <section class="exec" id="hallazgos" style="margin-top:var(--gap)"><img class="exec-logo" src="img/logo_tona.png" alt="Toña"><span class="exec-k">Hallazgos estratégicos · Activaciones 2026</span><h3>Aprendizajes para las activaciones de 2027</h3><div class="exec-side" id="exec-side"></div><div class="finds" id="finds"></div></section>
+  <section class="exec" id="hallazgos" style="margin-top:var(--gap)"><img class="exec-logo" src="img/logo_tona.png" alt="Toña"><span class="exec-k">Hallazgos estratégicos · Activaciones 2026</span><h3>Aprendizajes para las activaciones de 2027</h3><div class="finds" id="finds"></div></section>
   <section class="card" id="global-cmp"><div class="blk-t" style="--c:var(--green-l)">Alcance promedio por campaña <small>Agrupado por activación; todas las barras usan la misma escala</small></div><div class="cmp1" id="cmp"></div></section>
   <div class="blk" id="blk-global"></div>
 
@@ -695,7 +697,7 @@ body::before { background: linear-gradient(90deg, rgba(36,19,10,.55), rgba(36,19
   </aside>
 </div>
 
-<script src="datos.js?v=23"></script>
+<script src="datos.js?v=24"></script>
 <script>
 (() => {
   const D = window.TA_DATA, R = D.diario, CA = D.campanas;
@@ -764,15 +766,20 @@ body::before { background: linear-gradient(90deg, rgba(36,19,10,.55), rgba(36,19
     const ageSh = (c, k) => { const a = ((D.audiencia[c.id] || {}).edad || []).filter((x) => x[0] !== 'Unknown'), t = a.reduce((s, x) => s + x[1], 0), v = a.find((x) => x[0] === k); return v && t ? v[1] / t : 0; };
     const allAge = {}; CA.forEach((c) => ((D.audiencia[c.id] || {}).edad || []).forEach(([k, , i]) => { if (k !== 'Unknown') allAge[k] = (allAge[k] || 0) + i; }));
     const ages = Object.entries(allAge).sort((a, b) => b[1] - a[1]), at = ages.reduce((s, x) => s + x[1], 0), y18 = (allAge['18-24'] || 0) / at;
+    const CR = D.creativos, CRN = (c) => /RECAP[_ ]BEELE/.test(c.anuncio) ? 'el recap de Beéle' : /VID_MUY_PRONTO/.test(c.anuncio) ? 'el video "Muy pronto"' : /TS_RECAP_GRANADA/.test(c.anuncio) ? 'el recap de Toña Sabor Granada' : /DINAMICA_OZUNA/.test(c.anuncio) ? 'la dinámica de Ozuna' : /RECAP_CONCIERTO/.test(c.anuncio) ? 'el recap de Romeo Santos y Prince Royce' : c.anuncio;
+    const PL = { IG: { i: 0, e: 0 }, FB: { i: 0, e: 0 } }; CR.forEach((c) => { const k = /(^|_)IG(_|$| )/.test(c.anuncio) ? 'IG' : 'FB'; PL[k].i += c.impresiones; PL[k].e += c.interacciones; });
+    const WK = (() => { let a = 0, t = 0; R.forEach((d) => { const w = new Date(d.fecha + 'T12:00').getDay(); t += d.interacciones; if (w >= 4 && w <= 6) a += d.interacciones; }); return { f: a / t }; })();
     const cards = [
       ['Alcance masivo', 'var(--c-meta)', `${esc(ap.nombre)} llegó a <b>${F.int(ap.alcance)}</b> usuarios en ${TC(ap).dias} días, con un CPM de <b>${F.usd(cpm(ap))}</b>. Las premiaciones y eventos de alto perfil concentran la atención de la audiencia en pocos días.`, 'Asociar a Toña con los grandes eventos del año y concentrar la inversión de alcance en sus fechas.'],
       ['Conversación', 'var(--red)', `Las campañas de interacción y Always On logran una tasa de <b>${F.pct2(erOf(eng))}</b>, frente a ${F.pct2(erOf(rch))} de las de alcance. ${esc(bestEng.nombre)} lidera con <b>${F.pct2(er(bestEng))}</b>.`, 'Sostener el boost de contenido mes a mes para alimentar la comunidad y reforzarlo con las piezas que más conversación generan.'],
       ['Orgullo local', 'var(--e4)', `Toña Sabor conecta con cada ciudad: en ${loc.map((x) => `${x.city} <b>${F.pct(x.sh)}</b>`).join(', ')} del alcance de su campaña está en el propio departamento.`, 'Llevar Toña Sabor a nuevos departamentos con pauta segmentada por zona y contenido de su gastronomía.'],
       ['Fechas de marca', 'var(--e3)', `El Día de la Cerveza llegó a <b>${F.int(cer.alcance)}</b> usuarios en ${cerT.dias} días con <b>${F.usd(cerT.costo)}</b> de inversión. Las efemérides cerveceras son un momento natural para la marca.`, 'Incluir el Día de la Cerveza en el calendario anual con piezas propias y una promoción que impulse la compra.'],
       ['Música y entretenimiento', 'var(--e5)', `El concierto de Romeo Santos y Prince Royce llegó a <b>${F.int(rsp.alcance)}</b> usuarios. La dinámica de Ozuna logró una tasa de interacción de <b>${F.pct1(er(con))}</b>, con ${F.pct(ageSh(con, '18-24'))} de jóvenes de 18 a 24 años, frente a ${F.pct(y18)} en el total de activaciones. Los recaps de Romeo Santos y Prince Royce y de Beéle suman <b>${F.int(recs.reduce((x, c) => x + TC(c).inter, 0))}</b> interacciones.`, 'Usar los conciertos para conectar con la audiencia joven, con contenido antes, durante y después del evento.'],
-      ['Audiencia', 'var(--gold)', `El público de <b>${ages[0][0]}</b> años concentra el ${F.pct(ages[0][1] / at)} de las impresiones, seguido de <b>${ages[1][0]}</b> (${F.pct(ages[1][1] / at)}). Es el núcleo de consumo de la marca en todas las activaciones.`, 'Mantener a este público como base y abrir piezas específicas para quienes recién cumplen la mayoría de edad.']
+      ['Audiencia', 'var(--gold)', `El público de <b>${ages[0][0]}</b> años concentra el ${F.pct(ages[0][1] / at)} de las impresiones, seguido de <b>${ages[1][0]}</b> (${F.pct(ages[1][1] / at)}). Es el núcleo de consumo de la marca en todas las activaciones.`, 'Mantener a este público como base y abrir piezas específicas para quienes recién cumplen la mayoría de edad.'],
+      ['Video y recaps', 'var(--e2)', `Los videos y recaps de eventos reales son los creativos con más conversación: ${(() => { const v = CR.filter((c) => c.impresiones > 50000).map((c) => [c, c.interacciones / c.impresiones]).sort((a, b) => b[1] - a[1]), seen = new Set(), u = v.filter(([c]) => !seen.has(CRN(c)) && seen.add(CRN(c))).slice(0, 3); return u.map(([c, r]) => `${esc(CRN(c))} <b>${F.pct1(r)}</b>`).join(', '); })()} de tasa de interacción.`, 'Grabar cada activación y pautar su recap en los días siguientes, cuando la audiencia todavía la tiene presente.'],
+      ['Instagram y Facebook', 'var(--e4)', `Instagram generó el <b>${F.pct(PL.IG.e / (PL.IG.e + PL.FB.e))}</b> de las interacciones con el ${F.pct(PL.IG.i / (PL.IG.i + PL.FB.i))} de las impresiones; su tasa de interacción es <b>${F.pct1(PL.IG.e / PL.IG.i)}</b>, frente a ${F.pct1(PL.FB.e / PL.FB.i)} en Facebook.`, 'Usar Instagram para la conversación y los videos, y Facebook para ampliar el alcance de cada activación.'],
+      ['Momentos de consumo', 'var(--e1)', `De jueves a sábado se concentra el <b>${F.pct(WK.f)}</b> de las interacciones de todo el año. Son los días previos y de consumo del fin de semana, cuando la audiencia está más dispuesta a hablar de cerveza.`, 'Programar los picos de inversión de jueves a sábado y acompañar fiestas, conciertos y eventos con piezas de consumo.'],
     ];
-    document.getElementById('exec-side').innerHTML = '<small>Cifras clave</small>' + [[F.M(G.imp), 'impresiones totales'], [F.M(G.alc), 'alcance promedio por campaña'], [F.M(G.inter), 'interacciones'], [String(CA.length), 'campañas en 5 activaciones']].map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('');
     document.getElementById('finds').innerHTML = cards.map(([k, c, t, o]) => `<div class="find" style="--c:${c}"><small>${k}</small><p class="find-t">${t}</p><p class="find-a"><b>Oportunidad:</b> ${o}</p></div>`).join('');
   }
 
