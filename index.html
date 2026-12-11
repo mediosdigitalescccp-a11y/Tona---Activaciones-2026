@@ -466,7 +466,7 @@ details.notes summary { color: #fff; }
   <header class="camp-h" id="global" style="--c:var(--green-l)"></header>
     <section class="tiles t3" id="tiles" aria-label="Alcance e interacción"></section>
   <section class="exec" id="hallazgos" style="margin-top:var(--gap)"><img class="exec-logo" src="img/logo_tona.png" alt="Toña"><span class="exec-k">Hallazgos estratégicos · Activaciones 2026</span><h3>Aprendizajes para las activaciones de 2027</h3><div class="exec-side" id="exec-side"></div><div class="finds" id="finds"></div></section>
-  <section class="card" id="global-cmp"><div class="blk-t" style="--c:var(--green-l)">Alcance por campaña <small>Usuarios únicos de cada campaña, en orden de fecha; el color indica la activación</small></div><div class="cmp1" id="cmp"></div></section>
+  <section class="card" id="global-cmp"><div class="blk-t" style="--c:var(--green-l)">Alcance promedio por campaña <small>En orden de fecha; el color indica la activación</small></div><div class="cmp1" id="cmp"></div></section>
   <div class="blk" id="blk-global"></div>
 
   <header class="camp-h" id="boost"></header>
@@ -520,7 +520,7 @@ details.notes summary { color: #fff; }
   </aside>
 </div>
 
-<script src="datos.js?v=8"></script>
+<script src="datos.js?v=9"></script>
 <script>
 (() => {
   const D = window.TA_DATA, R = D.diario, CA = D.campanas;
@@ -616,11 +616,11 @@ details.notes summary { color: #fff; }
     const i = ET.indexOf(e);
     el.style.setProperty('--c', e.c);
     el.innerHTML = `<span class="camp-n">${e.n}</span><div><small>Activación ${i} de 5 · ${cs.length} ${cs.length === 1 ? 'campaña' : 'campañas'}</small><h2>${e.nombre}</h2><p>${rg(t.desde, t.hasta)} · ${e.txt}</p></div><span class="camp-st">Finalizada</span>
-      <div class="camp-stats"><div><small>${cs.length > 1 ? 'ALCANCE PROMEDIO' : 'ALCANCE'}</small><b class="num">${F.int(t.alc)}</b></div><div><small>IMPRESIONES</small><b class="num">${F.int(t.imp)}</b></div><div><small>INTERACCIONES</small><b class="num">${F.int(t.inter)}</b></div><div><small>INVERSIÓN</small><b class="num">${F.usd(t.costo)}</b></div></div>
+      <div class="camp-stats"><div><small>ALCANCE PROMEDIO</small><b class="num">${F.int(t.alc)}</b></div><div><small>IMPRESIONES</small><b class="num">${F.int(t.imp)}</b></div><div><small>INTERACCIONES</small><b class="num">${F.int(t.inter)}</b></div><div><small>INVERSIÓN</small><b class="num">${F.usd(t.costo)}</b></div></div>
       <nav class="camp-nav" aria-label="Secciones de ${e.nombre}"><a href="#${e.id}-met">Métricas por campaña</a><a href="#${e.id}-cre">Creativos</a><a href="#${e.id}-ent">Entrega diaria</a><a href="#${e.id}-gra">Gráficos</a><a href="#${e.id}-aud">Audiencia</a><a href="#${e.id}-det">Detalle diario</a></nav>`; };
 
   const chTile = (c) => { const t = TC(c), cc = GC[c.grupo];
-    const rows = [['Alcance', F.int(c.alcance)], ['Frecuencia', F.d2(t.imp / c.alcance)], ['Impresiones', F.int(t.imp)], ['Inversión', F.usd(t.costo)], ['CPM', F.usd(t.costo / t.imp * 1000)], ['Interacciones', F.int(t.inter)], ['Tasa de interacción', F.pct2(t.inter / t.imp)], ['Reacciones', c.parcial ? '—' : F.int(t.reac)], ['Comentarios', F.int(t.com)], ['Clics', c.parcial ? '—' : F.int(t.clics)], ['Reproducciones de video', c.parcial ? '—' : F.int(t.repro)], ['Días con pauta', F.int(t.dias)]];
+    const rows = [['Alcance promedio', F.int(c.alcance)], ['Frecuencia promedio', F.d2(t.imp / c.alcance)], ['Impresiones', F.int(t.imp)], ['Inversión', F.usd(t.costo)], ['CPM', F.usd(t.costo / t.imp * 1000)], ['Interacciones', F.int(t.inter)], ['Tasa de interacción', F.pct2(t.inter / t.imp)], ['Reacciones', c.parcial ? '—' : F.int(t.reac)], ['Comentarios', F.int(t.com)], ['Clics', c.parcial ? '—' : F.int(t.clics)], ['Reproducciones de video', c.parcial ? '—' : F.int(t.repro)], ['Días con pauta', F.int(t.dias)]];
     return `<div class="ch" style="--cc:${c.col}"><h4>${esc(c.nombre)}<small>${rg(c.desde, c.hasta)} · objetivo ${c.objetivo.toLowerCase()}</small></h4><div class="kv">${rows.map(([a, b]) => `<span>${a}</span><b class="num">${b}</b>`).join('')}</div></div>`; };
 
   const build = (e) => { const p = e.id, g = p === 'global', cs = campsOf(p), root = document.getElementById('blk-' + p), multi = cs.length > 1;
@@ -654,7 +654,7 @@ details.notes summary { color: #fff; }
     box.querySelectorAll('rect[data-i]').forEach((rc) => { const f = fechas[+rc.dataset.i]; const on = (ev) => tp.show(ev, [F.fecha(f), ...series.filter((s) => val(s, f)).map((s) => s.n + ': ' + (met === 'costo' ? F.usd(val(s, f)) : F.int(val(s, f))))]); rc.addEventListener('pointermove', on); rc.addEventListener('pointerdown', on); rc.addEventListener('pointerleave', () => tp.hide()); }); };
 
   // Gráficos por campaña: barras (eje izq.) + línea (eje der.)
-  const GLB = { alcance: 'Alcance', impresiones: 'Impresiones', interacciones: 'Interacciones', reproducciones: 'Reproducciones', costo: 'Inversión', cpm: 'CPM' };
+  const GLB = { alcance: 'Alcance promedio', impresiones: 'Impresiones', interacciones: 'Interacciones', reproducciones: 'Reproducciones', costo: 'Inversión', cpm: 'CPM' };
   const GFM = (k) => k === 'costo' ? (v) => '$' + nf(v >= 100 ? 0 : 2).format(v) : k === 'cpm' ? (v) => '$' + nf(2).format(v) : F.M;
   const GFT = (k) => k === 'costo' || k === 'cpm' ? (v) => '$' + nf(2).format(v) : F.int;
   const GSPEC = [['Alcance vs. impresiones', 'impresiones', 'alcance'], ['Impresiones vs. interacciones', 'impresiones', 'interacciones'], ['Inversión vs. CPM', 'costo', 'cpm']];
@@ -855,6 +855,12 @@ details.notes summary { color: var(--amber-d); }
   .cover-um { bottom: 14px !important; right: auto !important; left: 14px !important; }
   .cover-um img { height: 22px !important; }
 }
+/* Una sola campaña: métricas en tres columnas, sin espacio vacío al centro */
+.blk .ch-tiles[style*="--n:1"] .kv { grid-template-columns: repeat(3, minmax(0, 1fr) auto); column-gap: 18px; row-gap: 8px; }
+.blk .ch-tiles[style*="--n:1"] .kv b { padding-right: 18px; border-right: 1px solid rgba(224,138,0,.3); }
+.blk .ch-tiles[style*="--n:1"] .kv b:nth-of-type(3n) { border-right: 0; padding-right: 0; }
+@media (max-width: 900px) { .blk .ch-tiles[style*="--n:1"] .kv { grid-template-columns: repeat(2, minmax(0, 1fr) auto); } .blk .ch-tiles[style*="--n:1"] .kv b:nth-of-type(3n) { border-right: 1px solid rgba(224,138,0,.3); padding-right: 18px; } .blk .ch-tiles[style*="--n:1"] .kv b:nth-of-type(2n) { border-right: 0; padding-right: 0; } }
+@media (max-width: 520px) { .blk .ch-tiles[style*="--n:1"] .kv { grid-template-columns: 1fr auto; } .blk .ch-tiles[style*="--n:1"] .kv b { border-right: 0 !important; padding-right: 0 !important; } }
 </style>
 <!-- Textos justificados y sin guiones -->
 <style>*{-webkit-hyphens:none!important;-ms-hyphens:none!important;hyphens:none!important}.jx{text-align:justify!important}
