@@ -32,14 +32,14 @@ def unidad(c, a):
     for gr, nom, pc, pa, k in U:
         if (pc is None or re.search(pc, c)) and (pa is None or re.search(pa, a)): return k
     raise SystemExit('Sin campaña del dashboard para: %s | %s' % (c, a))
-OBJ = lambda c: 'Alcance' if '_RCH_' in c else 'Always On' if '_AON_' in c else 'Interacción' if '_ENG_' in c else '—'
+OBJ = lambda c: 'Alcance' if '_RCH_' in c else 'Interacción' if '_ENG_' in c else '—'  # campaña + conjunto de anuncios
 
 # Alcance, frecuencia y CPM reales por campaña o conjunto (tabla Q:T)
 ALC = {G(r, 16): (f(G(r, 17)), f(G(r, 18)), f(G(r, 19))) for r in raw[1:] if G(r, 16) and G(r, 17)}
 diario, cre, aud, camp_of = collections.OrderedDict(), collections.OrderedDict(), {}, {}
 for r in raw[1:]:
     if G(r, 1) and G(r, 2):
-        k = unidad(r[2], G(r, 3)); camp_of.setdefault(k, r[2])
+        k = unidad(r[2], G(r, 3)); camp_of.setdefault(k, r[2] + ' ' + G(r, 3))
         o = diario.setdefault((r[1], k), {'fecha': r[1], 'campana': k, 'alcance': 0, 'impresiones': 0, 'interacciones': 0, 'clics': 0, 'comentarios': 0, 'costo': 0, 'reproducciones': 0, 'reacciones': 0, 'thruplay': 0})
         o['alcance'] = max(o['alcance'], f(G(r, 4)))
         for n, i in (('impresiones', 5), ('interacciones', 6), ('clics', 8), ('comentarios', 9), ('costo', 11), ('reproducciones', 12), ('reacciones', 13), ('thruplay', 14)): o[n] += f(G(r, i))

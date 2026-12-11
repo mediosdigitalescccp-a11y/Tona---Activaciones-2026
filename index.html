@@ -697,7 +697,7 @@ body::before { background: linear-gradient(90deg, rgba(36,19,10,.55), rgba(36,19
   </aside>
 </div>
 
-<script src="datos.js?v=27"></script>
+<script src="datos.js?v=28"></script>
 <script>
 (() => {
   const D = window.TA_DATA, R = D.diario, CA = D.campanas;
@@ -771,7 +771,7 @@ body::before { background: linear-gradient(90deg, rgba(36,19,10,.55), rgba(36,19
     const WK = (() => { let a = 0, t = 0; R.forEach((d) => { const w = new Date(d.fecha + 'T12:00').getDay(); t += d.interacciones; if (w >= 4 && w <= 6) a += d.interacciones; }); return { f: a / t }; })();
     const cards = [
       ['Alcance masivo', 'var(--c-meta)', `${esc(ap.nombre)} llegó a <b>${F.int(ap.alcance)}</b> usuarios en ${TC(ap).dias} días, con un CPM de <b>${F.usd(cpm(ap))}</b>. Las premiaciones y eventos de alto perfil concentran la atención de la audiencia en pocos días.`, 'Asociar a Toña con los grandes eventos del año y concentrar la inversión de alcance en sus fechas.'],
-      ['Conversación', 'var(--red)', `Las campañas de interacción y Always On logran una tasa de <b>${F.pct2(erOf(eng))}</b>, frente a ${F.pct2(erOf(rch))} de las de alcance. ${esc(bestEng.nombre)} lidera con <b>${F.pct2(er(bestEng))}</b>.`, 'Sostener el boost de contenido mes a mes para alimentar la comunidad y reforzarlo con las piezas que más conversación generan.'],
+      ['Conversación', 'var(--red)', `Las campañas de interacción logran una tasa de <b>${F.pct2(erOf(eng))}</b>, frente a ${F.pct2(erOf(rch))} de las de alcance. ${esc(bestEng.nombre)} lidera con <b>${F.pct2(er(bestEng))}</b>.`, 'Sostener el boost de contenido mes a mes para alimentar la comunidad y reforzarlo con las piezas que más conversación generan.'],
       ['Orgullo local', 'var(--e4)', `Toña Sabor conecta con cada ciudad: en ${loc.map((x) => `${x.city} <b>${F.pct(x.sh)}</b>`).join(', ')} del alcance de su campaña está en el propio departamento.`, 'Llevar Toña Sabor a nuevos departamentos con pauta segmentada por zona y contenido de su gastronomía.'],
       ['Fechas de marca', 'var(--e3)', `El Día de la Cerveza llegó a <b>${F.int(cer.alcance)}</b> usuarios en ${cerT.dias} días con <b>${F.usd(cerT.costo)}</b> de inversión. Las efemérides cerveceras son un momento natural para la marca.`, 'Incluir el Día de la Cerveza en el calendario anual con piezas propias y una promoción que impulse la compra.'],
       ['Música y entretenimiento', 'var(--e5)', `El concierto de Romeo Santos y Prince Royce llegó a <b>${F.int(rsp.alcance)}</b> usuarios. La dinámica de Ozuna logró una tasa de interacción de <b>${F.pct1(er(con))}</b>${ageSh(con, '18-24') > y18 ? `, con ${F.pct(ageSh(con, '18-24'))} de jóvenes de 18 a 24 años, frente a ${F.pct(y18)} en el total de activaciones` : ''}. Los recaps de Romeo Santos y Prince Royce y de Beéle suman <b>${F.int(recs.reduce((x, c) => x + TC(c).inter, 0))}</b> interacciones.`, 'Usar los conciertos para conectar con la audiencia joven, con contenido antes, durante y después del evento.'],
