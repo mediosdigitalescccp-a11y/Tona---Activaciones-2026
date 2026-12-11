@@ -451,7 +451,7 @@ details.notes summary { color: #fff; }
 </nav>
 <div class="shell">
 <main class="wrap">
-  <figure class="cover" id="resumen"><img src="img/portada.webp" alt="Toña · Activaciones 2026" width="1915" height="1078"><figcaption class="cover-t"><small>Toña Nicaragua · Meta</small><b>Activaciones 2026</b><span>Resultados de la pauta de cada activación de marca</span><span class="cover-chips"><i>Boost de contenido</i><i>Astro Awards</i><i>Día de la Cerveza</i><i>Toña Sabor</i><i>Conciertos</i></span></figcaption><span class="cover-um"><img src="img/logo_cccp_um.png" alt="CCCP | UM"></span></figure>
+  <figure class="cover" id="resumen"><img src="img/cierre.webp" alt="Toña · Activaciones 2026" width="1917" height="1078"><figcaption class="cover-t"><small>Toña Nicaragua · Meta</small><b>Activaciones</b><em>2026</em><span>Resultados de la pauta de cada activación de marca</span><span class="cover-chips"><i>Boost de contenido</i><i>Astro Awards</i><i>Día de la Cerveza</i><i>Toña Sabor</i><i>Conciertos</i></span></figcaption><span class="cover-um"><img src="img/logo_cccp_um.png" alt="CCCP | UM"></span></figure>
   <header class="hero" id="hero">
     <div class="hero-txt">
       <div class="hero-logos"><span class="tl-plate"><img class="tl" src="img/logo_tona.png" alt="Toña Nicaragua"></span></div>
@@ -464,10 +464,9 @@ details.notes summary { color: #fff; }
   </header>
 
   <header class="camp-h" id="global" style="--c:var(--green-l)"></header>
-  <section class="kc" id="kpis" aria-label="Indicadores principales"><img src="img/portada_kpis.webp" alt="" width="1672" height="941"><div class="kc-list" id="kc"></div></section>
-  <section class="tiles t3" id="tiles" aria-label="Alcance e interacción"></section>
+    <section class="tiles t3" id="tiles" aria-label="Alcance e interacción"></section>
   <section class="exec" id="hallazgos" style="margin-top:var(--gap)"><img class="exec-logo" src="img/logo_tona.png" alt="Toña"><span class="exec-k">Hallazgos estratégicos · Activaciones 2026</span><h3>Aprendizajes para las activaciones de 2027</h3><div class="exec-side" id="exec-side"></div><div class="finds" id="finds"></div></section>
-  <section class="card" id="global-cmp"><div class="blk-t" style="--c:var(--green-l)">Comparativo por campaña <small>Alcance y tasa de interacción de cada campaña, ordenadas por fecha</small></div><div class="cmp" id="cmp"></div><div class="tbl-wrap"><table class="tbl noet" id="cmp-tbl"></table></div></section>
+  <section class="card" id="global-cmp"><div class="blk-t" style="--c:var(--green-l)">Alcance por campaña <small>Usuarios únicos de cada campaña, en orden de fecha; el color indica la activación</small></div><div class="cmp1" id="cmp"></div></section>
   <div class="blk" id="blk-global"></div>
 
   <header class="camp-h" id="boost"></header>
@@ -481,7 +480,7 @@ details.notes summary { color: #fff; }
   <header class="camp-h" id="conciertos"></header>
   <div class="blk" id="blk-conciertos"></div>
 
-  <figure class="back" id="cierre"><img src="img/cierre.webp" alt="Toña · Activaciones 2026" width="1917" height="1078" loading="lazy"><span class="back-t"><small>Toña Nicaragua</small><b>Activaciones 2026</b><i>Gracias</i></span><figcaption><img src="img/logo_cccp_um.png" alt="CCCP | UM"><span id="back-cap">Datos al —</span></figcaption></figure>
+  <figure class="back" id="cierre"><img src="img/portada.webp" alt="Toña · Activaciones 2026" width="1915" height="1078" loading="lazy"><span class="back-t"><small>Toña Nicaragua</small><b>¡Gracias!</b><i>Activaciones 2026</i></span><figcaption><img src="img/logo_cccp_um.png" alt="CCCP | UM"><span id="back-cap">Datos al —</span></figcaption></figure>
 
   <details class="notes" id="notas">
     <summary>Notas sobre las cifras</summary>
@@ -520,7 +519,7 @@ details.notes summary { color: #fff; }
   </aside>
 </div>
 
-<script src="datos.js?v=2"></script>
+<script src="datos.js?v=3"></script>
 <script>
 (() => {
   const D = window.TA_DATA, R = D.diario, CA = D.campanas;
@@ -530,7 +529,7 @@ details.notes summary { color: #fff; }
     { id: 'astro', nombre: 'Astro Awards', c: 'var(--e2)', n: '2', txt: 'Premiación Astro Awards y el boost de su contenido' },
     { id: 'cerveza', nombre: 'Día de la Cerveza', c: 'var(--e3)', n: '3', txt: 'Celebración del Día Internacional de la Cerveza' },
     { id: 'sabor', nombre: 'Toña Sabor', c: 'var(--e4)', n: '4', txt: 'Ruta gastronómica Toña Sabor en Granada, Masaya y León' },
-    { id: 'conciertos', nombre: 'Conciertos', c: 'var(--e5)', n: '5', txt: 'Concierto de Ozuna con Toña' }
+    { id: 'conciertos', nombre: 'Conciertos', c: 'var(--e5)', n: '5', txt: 'Conciertos de Romeo Santos y Prince Royce y de Ozuna con Toña' }
   ];
   const GC = Object.fromEntries(ET.map((e) => [e.id, e.c]));
   const PAL = ['#2fae5b', '#f2b40f', '#3d8fe0', '#e8622c', '#b06ad9'];
@@ -572,8 +571,8 @@ details.notes summary { color: #fff; }
   const kc = [['users', 'Alcance promedio por campaña', F.int(G.alc), 'Frecuencia promedio <b>' + F.d2(G.frec) + '</b> · el alcance no se suma entre campañas'],
     ['eye', 'Impresiones totales', F.int(G.imp), 'CPM <b>' + F.usd(G.costo / G.imp * 1000) + '</b> · ' + CA.length + ' campañas en Facebook e Instagram'],
     ['usd', 'Inversión en plataforma', F.usd(G.costo), 'Costo por interacción <b>$' + nf(4).format(G.costo / G.inter) + '</b>']];
-  document.getElementById('kc').innerHTML = kc.map(([ic, a, b, c]) => `<div class="kc-i"><i>${ICO[ic]}</i><div><small>${a}</small><b class="num">${b}</b><span>${c}</span></div></div>`).join('');
-  const tiles = [['Mayor alcance', F.int(top.alcance), esc(top.nombre) + ' · ' + rg(top.desde, top.hasta), 'var(--c-meta)'], ['Interacciones', F.int(G.inter), 'tasa de interacción ' + F.pct2(G.inter / G.imp), 'var(--red)'], ['Reproducciones de video', F.int(G.repro), F.int(G.thru) + ' reproducciones completas (ThruPlay)', 'var(--gold)']];
+  
+  const tiles = [['Alcance promedio por campaña', F.int(G.alc), 'frecuencia promedio ' + F.d2(G.frec) + ' · no se suma entre campañas', 'var(--e1)'], ['Impresiones totales', F.int(G.imp), 'CPM ' + F.usd(G.costo / G.imp * 1000) + ' · Facebook e Instagram', 'var(--e4)'], ['Inversión en plataforma', F.usd(G.costo), 'costo por interacción $' + nf(4).format(G.costo / G.inter), 'var(--e3)'], ['Mayor alcance', F.int(top.alcance), esc(top.nombre) + ' · ' + rg(top.desde, top.hasta), 'var(--e2)'], ['Interacciones', F.int(G.inter), 'tasa de interacción ' + F.pct2(G.inter / G.imp), 'var(--e5)'], ['Reproducciones de video', F.int(G.repro), F.int(G.thru) + ' reproducciones completas (ThruPlay)', 'var(--green)']];
   document.getElementById('tiles').innerHTML = tiles.map(([a, b, c, col]) => `<div class="tile" style="--c:${col}"><small>${a}</small><b class="num">${b}</b><span>${c}</span></div>`).join('');
   document.getElementById('back-cap').textContent = 'Datos al ' + F.fecha(D.corte) + ' · CCCP UM Nicaragua';
 
@@ -585,7 +584,7 @@ details.notes summary { color: #fff; }
     const bestEng = [...eng].sort((a, b) => er(b) - er(a))[0];
     const sabor = campsOf('sabor'), DEPC = { Granada: 'Granada', Masaya: 'Masaya', León: 'León' };
     const loc = sabor.map((c) => { const city = c.nombre.split('· ')[1], reg = (D.audiencia[c.id] || {}).region || [], tot = reg.reduce((s, x) => s + x[1], 0), own = reg.find((x) => x[0].startsWith(DEPC[city] || city)); return { city, sh: own && tot ? own[1] / tot : 0 }; }).sort((a, b) => b.sh - a.sh);
-    const cer = campsOf('cerveza')[0], cerT = TC(cer), con = campsOf('conciertos')[0];
+    const cer = campsOf('cerveza')[0], cerT = TC(cer), cons = campsOf('conciertos'), con = cons.find((c) => /Ozuna/.test(c.nombre)) || cons[0], rsp = cons.find((c) => c !== con) || con;
     const ageSh = (c, k) => { const a = ((D.audiencia[c.id] || {}).edad || []).filter((x) => x[0] !== 'Unknown'), t = a.reduce((s, x) => s + x[1], 0), v = a.find((x) => x[0] === k); return v && t ? v[1] / t : 0; };
     const allAge = {}; CA.forEach((c) => ((D.audiencia[c.id] || {}).edad || []).forEach(([k, , i]) => { if (k !== 'Unknown') allAge[k] = (allAge[k] || 0) + i; }));
     const ages = Object.entries(allAge).sort((a, b) => b[1] - a[1]), at = ages.reduce((s, x) => s + x[1], 0), y18 = (allAge['18-24'] || 0) / at;
@@ -594,20 +593,17 @@ details.notes summary { color: #fff; }
       ['Conversación', 'var(--red)', `Las campañas de interacción y Always On logran una tasa de <b>${F.pct2(erOf(eng))}</b>, frente a ${F.pct2(erOf(rch))} de las de alcance. ${esc(bestEng.nombre)} lidera con <b>${F.pct2(er(bestEng))}</b>.`, 'Sostener el boost de contenido mes a mes para alimentar la comunidad y reforzarlo con las piezas que más conversación generan.'],
       ['Orgullo local', 'var(--e4)', `Toña Sabor conecta con cada ciudad: en ${loc.map((x) => `${x.city} <b>${F.pct(x.sh)}</b>`).join(', ')} del alcance de su campaña está en el propio departamento.`, 'Llevar Toña Sabor a nuevos departamentos con pauta segmentada por zona y contenido de su gastronomía.'],
       ['Fechas de marca', 'var(--e3)', `El Día de la Cerveza llegó a <b>${F.int(cer.alcance)}</b> usuarios en ${cerT.dias} días con <b>${F.usd(cerT.costo)}</b> de inversión. Las efemérides cerveceras son un momento natural para la marca.`, 'Incluir el Día de la Cerveza en el calendario anual con piezas propias y una promoción que impulse la compra.'],
-      ['Música y entretenimiento', 'var(--e5)', `El concierto de Ozuna alcanzó a <b>${F.int(con.alcance)}</b> usuarios en ${TC(con).dias} días, con <b>${F.pct(ageSh(con, '18-24'))}</b> de jóvenes de 18 a 24 años, frente a ${F.pct(y18)} en el total de activaciones.`, 'Usar los conciertos para conectar con la audiencia joven, con contenido antes, durante y después del evento.'],
+      ['Música y entretenimiento', 'var(--e5)', `El concierto de Romeo Santos y Prince Royce llegó a <b>${F.int(rsp.alcance)}</b> usuarios. La dinámica de Ozuna logró una tasa de interacción de <b>${F.pct1(er(con))}</b>, con ${F.pct(ageSh(con, '18-24'))} de jóvenes de 18 a 24 años, frente a ${F.pct(y18)} en el total de activaciones.`, 'Usar los conciertos para conectar con la audiencia joven, con contenido antes, durante y después del evento.'],
       ['Audiencia', 'var(--gold)', `El público de <b>${ages[0][0]}</b> años concentra el ${F.pct(ages[0][1] / at)} de las impresiones, seguido de <b>${ages[1][0]}</b> (${F.pct(ages[1][1] / at)}). Es el núcleo de consumo de la marca en todas las activaciones.`, 'Mantener a este público como base y abrir piezas específicas para quienes recién cumplen la mayoría de edad.']
     ];
     document.getElementById('exec-side').innerHTML = '<small>Cifras clave</small>' + [[F.M(G.imp), 'impresiones totales'], [F.M(G.alc), 'alcance promedio por campaña'], [F.M(G.inter), 'interacciones'], [String(CA.length), 'campañas en 5 activaciones']].map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('');
     document.getElementById('finds').innerHTML = cards.map(([k, c, t, o]) => `<div class="find" style="--c:${c}"><small>${k}</small><p class="find-t">${t}</p><p class="find-a"><b>Oportunidad:</b> ${o}</p></div>`).join('');
   }
 
-  // Comparativo por campaña
+  // Alcance por campaña
   {
-    const mx = Math.max(...CA.map((c) => c.alcance)), ers = CA.map((c) => { const t = TC(c); return t.inter / t.imp; }), me = Math.max(...ers);
-    const row = (c, v, m, f) => `<div class="hb" style="--c:${GC[c.grupo]}"><span title="${esc(c.nombre)}">${esc(c.nombre)}</span><div><i style="width:${v / m * 100}%"></i></div><b class="num">${f(v)}</b></div>`;
-    document.getElementById('cmp').innerHTML = `<div><h4>Alcance por campaña</h4><div class="rows">${CA.map((c) => row(c, c.alcance, mx, F.M)).join('')}</div></div><div><h4>Tasa de interacción</h4><div class="rows">${CA.map((c, i) => row(c, ers[i], me, F.pct2)).join('')}</div></div>`;
-    const tr = (c) => { const t = TC(c), e = ET.find((x) => x.id === c.grupo); return `<tr><td><span class="mk" style="--c:${e.c}">${e.nombre}</span></td><td>${esc(c.nombre)}</td><td>${c.objetivo}</td><td>${rg(c.desde, c.hasta)}</td><td class="num">${F.int(c.alcance)}</td><td class="num">${F.d2(t.imp / c.alcance)}</td><td class="num">${F.int(t.imp)}</td><td class="num">${F.usd(t.costo)}</td><td class="num">${F.usd(t.costo / t.imp * 1000)}</td><td class="num">${F.int(t.inter)}</td><td class="num">${F.pct2(t.inter / t.imp)}</td></tr>`; };
-    document.getElementById('cmp-tbl').innerHTML = `<thead><tr><th>Activación</th><th>Campaña</th><th>Objetivo</th><th>Fechas</th><th>Alcance</th><th>Frecuencia</th><th>Impresiones</th><th>Inversión</th><th>CPM</th><th>Interacciones</th><th>Tasa int.</th></tr></thead><tbody>${CA.map(tr).join('')}<tr class="tot"><td>Total</td><td>Promedio por campaña</td><td></td><td>${rg(G.desde, G.hasta)}</td><td class="num">${F.int(G.alc)}</td><td class="num">${F.d2(G.frec)}</td><td class="num">${F.int(G.imp)}</td><td class="num">${F.usd(G.costo)}</td><td class="num">${F.usd(G.costo / G.imp * 1000)}</td><td class="num">${F.int(G.inter)}</td><td class="num">${F.pct2(G.inter / G.imp)}</td></tr></tbody>`;
+    const mx = Math.max(...CA.map((c) => c.alcance));
+    document.getElementById('cmp').innerHTML = CA.map((c) => { const e = ET.find((x) => x.id === c.grupo); return `<div class="hb" style="--c:${e.c}"><span><b>${esc(c.nombre)}</b><small>${rg(c.desde, c.hasta)}</small></span><div><i style="width:${c.alcance / mx * 100}%"></i></div><b class="num">${F.int(c.alcance)}</b></div>`; }).join('');
   }
 
   const metLbl = { impresiones: 'Impresiones', interacciones: 'Interacciones', costo: 'Inversión' };
@@ -615,7 +611,7 @@ details.notes summary { color: #fff; }
   const SEC = {};
   const header = (e) => { const el = document.getElementById(e.id), cs = campsOf(e.id), t = T(cs);
     if (e.id === 'global') { el.innerHTML = `<span class="camp-n">★</span><div><small>Todas las activaciones</small><h2>Global</h2><p>${rg(t.desde, t.hasta)} · ${ET.slice(1).map((x) => x.nombre).join(', ')} · Meta</p></div><span class="camp-st live">${CA.length} campañas</span>
-      <nav class="camp-nav" aria-label="Secciones de Global"><a href="#kpis">KPIs</a><a href="#hallazgos">Resumen ejecutivo</a><a href="#global-cmp">Comparativo</a><a href="#global-cre">Creativos</a><a href="#global-ent">Entrega diaria</a><a href="#global-aud">Audiencia</a><a href="#global-det">Detalle diario</a></nav>`; return; }
+      <nav class="camp-nav" aria-label="Secciones de Global"><a href="#tiles">Cifras clave</a><a href="#hallazgos">Resumen ejecutivo</a><a href="#global-cmp">Comparativo</a><a href="#global-cre">Creativos</a><a href="#global-ent">Entrega diaria</a><a href="#global-aud">Audiencia</a><a href="#global-det">Detalle diario</a></nav>`; return; }
     const i = ET.indexOf(e);
     el.style.setProperty('--c', e.c);
     el.innerHTML = `<span class="camp-n">${e.n}</span><div><small>Activación ${i} de 5 · ${cs.length} ${cs.length === 1 ? 'campaña' : 'campañas'}</small><h2>${e.nombre}</h2><p>${rg(t.desde, t.hasta)} · ${e.txt}</p></div><span class="camp-st">Finalizada</span>
@@ -629,7 +625,7 @@ details.notes summary { color: #fff; }
   const build = (e) => { const p = e.id, g = p === 'global', cs = campsOf(p), root = document.getElementById('blk-' + p), multi = cs.length > 1;
     const sh = (c) => c.nombre.split('· ')[1] || c.nombre, copts = (all) => (multi ? [['todas', all]] : []).concat(cs.map((c) => [c.id, sh(c)]));
     root.innerHTML = (g ? '' : `<div class="blk-t" id="${p}-met" style="--c:${e.c}">Métricas por campaña <small>${multi ? 'cada campaña por separado; el alcance no se suma entre campañas' : e.nombre}</small></div>
-      <div class="ch-tiles${cs.length === 5 ? ' n5' : ''}" style="--n:${Math.min(cs.length, 3)}">${cs.map(chTile).join('')}</div>`) + `
+      <div class="ch-tiles${cs.length === 5 ? ' n5' : ''}" style="--n:${cs.length <= 4 ? cs.length : 3}">${cs.map(chTile).join('')}</div>`) + `
       <section class="card" id="${p}-cre"><div class="blk-t" style="--c:${e.c}">Creativos · ${e.nombre}</div><div class="ctl" style="margin-top:10px">${g ? 'Activación' : 'Campaña'} ${g ? segHTML('cre', [['todas', 'Todas']].concat(ET.slice(1).map((x) => [x.id, x.nombre])), 'todas') : segHTML('cre', copts('Todas'), multi ? 'todas' : cs[0].id)}</div><p class="sub" data-x="cre-sub"></p><div class="cres" data-x="cres"></div><p class="more" data-x="cre-more"></p></section>
       <section class="card" id="${p}-ent"><div class="blk-t" style="--c:${e.c}">Entrega diaria · ${e.nombre}</div><div class="ctl" style="margin-top:10px">Ver ${segHTML('met', Object.entries(metLbl), 'impresiones')}</div><div class="keys">${(g ? ET.slice(1).map((x) => [x.c, x.nombre]) : cs.map((c) => [c.col, c.nombre])).map(([c, n]) => `<span style="--c:${c}">${esc(n)}</span>`).join('')}</div><div class="chart" data-x="chart"></div><p class="sub" style="margin:8px 0 0">Solo se muestran los días con pauta.${g ? ' Color por activación.' : ''}</p></section>
       ${g ? '' : `<section class="card" id="${p}-gra"><div class="blk-t" style="--c:${e.c}">Gráficos por campaña · ${e.nombre}</div>${multi ? `<div class="ctl" style="margin-top:10px">Campaña ${segHTML('gra', cs.map((c) => [c.id, sh(c)]), cs[0].id)}</div>` : ''}<p class="sub" data-x="gra-sub"></p><div class="gra" data-x="gra"></div></section>`}
@@ -733,67 +729,97 @@ details.notes summary { color: #fff; }
 })();
 </script>
 <style id="tema-activaciones">
-/* Tema Activaciones 2026: papel crema y rombos (Toña Sabor), amarillo cervecero (Día de la Cerveza), negro a verde con dorado (Conciertos) */
-:root { --e1: #0b8a3e; --e2: #d3212c; --e3: #e0a800; --e4: #12a0b0; --e5: #e8622c; --gold: #f6c915; --green: #0b7a3a; --green-d: #0a4f27; --green-l: #2fae5b; --brown: #3b2314; --paper: #f7f2e7; }
-body { color: #1f2a1f; background-color: var(--paper); background-image: linear-gradient(45deg, rgba(11,122,58,.045) 25%, transparent 25%, transparent 75%, rgba(11,122,58,.045) 75%), linear-gradient(45deg, rgba(11,122,58,.045) 25%, transparent 25%, transparent 75%, rgba(11,122,58,.045) 75%); background-size: 56px 56px; background-position: 0 0, 28px 28px; }
-.nav { background: rgba(10,79,39,.97); border-bottom-color: var(--gold); }
-.nav a.on { background: var(--gold); color: var(--brown); }
-.cover-t { line-height: 1.15; }
-.cover-chips { row-gap: 1.6cqw; }
-.cover-chips i { white-space: nowrap; line-height: 1.25; padding: 1.2cqw 2.6cqw; }
-.hero { background: radial-gradient(620px 340px at 90% 10%, rgba(246,201,21,.22), transparent 65%), linear-gradient(160deg, #1b1410 0%, #133d22 48%, #0c7a3b 100%); }
-.hero::after { background: linear-gradient(90deg, var(--e1), var(--gold), var(--e2), var(--e4), var(--e5)); }
-.hero h1, .hero .lead { line-height: 1.25; }
-.tag.gold, .camp-st.live, .side-live { background: var(--gold); color: var(--brown); }
-.camp-h { background: radial-gradient(520px 260px at 100% 0%, color-mix(in srgb, var(--c) 38%, transparent), transparent 70%), linear-gradient(150deg, #1b1410 0%, #123b21 55%, #0c6d35 100%); box-shadow: 0 0 0 1px rgba(246,201,21,.35), 0 14px 30px rgba(27,20,16,.22); }
-.camp-h::after { content: ""; position: absolute; right: 26px; bottom: 18px; width: 120px; height: 28px; opacity: .55; background: conic-gradient(from 45deg at 50% 50%, var(--gold) 0 25%, transparent 0 50%, var(--gold) 0 75%, transparent 0) 0 0 / 28px 28px; -webkit-mask: linear-gradient(90deg, transparent, #000); mask: linear-gradient(90deg, transparent, #000); pointer-events: none; }
-.camp-h p, .camp-h small { line-height: 1.35; }
-.card, .tile, .ch { --fg: #1f2a1f; --muted: #6b6355; --line: #ebe2cf; --panel-2: #f8f3e8; color: var(--fg); background: #fffdf8; border: 1px solid #ebe2cf; box-shadow: 0 8px 22px rgba(59,35,20,.08); }
+/* Tema Activaciones 2026: blanco papel, verde Toña con su patrón, rojo y rombos de la marca */
+:root { --e1: #0b7a3a; --e2: #d3212c; --e3: #e8a900; --e4: #1497a8; --e5: #e8622c; --green: #0b7a3a; --green-d: #07522a; --green-l: #2fae5b; --gold: #f2b705; --ink: #17301f; }
+body { color: var(--ink); background: #f5f3ee; }
+.nav { background: #07522a; border-bottom: 3px solid var(--e2); }
+.nav a.on { background: #fff; color: var(--green-d); }
+/* Portada blanca */
+.cover { background: #fbfaf6; box-shadow: 0 0 0 1px #e6e1d6, 0 14px 30px rgba(23,48,31,.12) !important; }
+.cover-t { left: 20%; right: 34%; top: 20%; text-align: center; color: var(--green); text-shadow: none; line-height: 1.1; }
+.cover-t small { color: var(--e2); font-size: 3.4cqw; }
+.cover-t b { font-size: 13cqw; color: var(--green); letter-spacing: -.02em; margin-top: 1cqw; }
+.cover-t em { display: inline-block; font-style: normal; font-weight: 900; font-size: 9cqw; color: #fff; background: var(--green); padding: .4cqw 4cqw; border-radius: 3cqw; margin-top: 1.4cqw; }
+.cover-t span { color: #4a5a4f; font-size: 3.6cqw; margin-top: 2.6cqw; }
+.cover-t .cover-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.6cqw 1.4cqw; margin-top: 3cqw; }
+.cover-chips i { white-space: nowrap; line-height: 1.25; font-size: 2.5cqw; padding: 1cqw 2.2cqw; background: #fff; color: var(--green-d); border: 2px solid var(--green); }
+.cover-chips i:nth-child(2) { border-color: var(--e2); color: var(--e2); }
+.cover-chips i:nth-child(3) { border-color: var(--e3); color: #8a6400; }
+.cover-chips i:nth-child(4) { border-color: var(--e4); color: #0c6f7c; }
+.cover-chips i:nth-child(5) { border-color: var(--e5); color: #b5461a; }
+.cover-um { right: auto; left: 50%; transform: translateX(-50%); bottom: 4.5%; filter: none; background: var(--green); border-radius: 10px; padding: 6px 10px; }
+/* Bloques verdes con el patrón de la marca */
+.hero, .camp-h, .side { background: #0a6a33 url(img/textura.webp) center top / 900px auto repeat !important; box-shadow: 0 0 0 1px rgba(7,82,42,.25), 0 14px 30px rgba(23,48,31,.16) !important; }
+.hero::before, .camp-h::after { content: ""; position: absolute; right: 18px; top: 14px; width: 150px; height: 96px; background: url(img/rombos.webp) right top / contain no-repeat; opacity: .95; pointer-events: none; }
+.hero::before { display: none; }
+.hero::after { background: linear-gradient(90deg, var(--e1), var(--e3), var(--e2), var(--e4), var(--e5)); }
+.camp-h::before { width: 8px; }
+.camp-h .camp-st { margin-right: 160px; }
+.camp-n { box-shadow: 0 0 0 3px #fff, 0 8px 18px rgba(0,0,0,.25); }
+.tag.gold, .camp-st.live, .side-live { background: #fff; color: var(--green-d); }
+.camp-stats div { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.22); }
+.hero h1, .hero .lead, .camp-h p, .camp-h small { line-height: 1.3; }
+.side-a.on { color: var(--green-d); box-shadow: 0 6px 16px rgba(0,0,0,.25), inset 4px 0 0 var(--e2); }
+.side-fill { background: linear-gradient(180deg, #fff, var(--e2)); }
+/* Tarjetas blancas */
+.card, .tile, .ch { --fg: var(--ink); --muted: #66736a; --line: #e7e3d9; --panel-2: #f7f5ef; color: var(--fg); background: #fff; border: 1px solid #e7e3d9; box-shadow: 0 6px 18px rgba(23,48,31,.07); }
 .tile { border-top: 5px solid var(--c); }
 .ch { border-top: 5px solid var(--cc); }
-.card .seg { background: #f3ecdc; border-color: #e6dcc6; }
-.card .seg button { color: #5b5346; }
-.card .seg button[aria-pressed="true"] { background: var(--green); color: #fff; }
-.card .tbl-wrap.scroll th { background: #fffdf8; }
-.card .mbar { background: #efe7d6; }
-.cre { background: #fff; border-color: #ebe2cf; }
-.cre-camp { color: var(--e2) !important; }
-.cre-tog { background: var(--gold); color: var(--brown); }
-.aud > div, .gc { background: #f8f3e8; border: 1px solid #efe6d3; }
-.tip { background: #fffdf8; }
-.exec, .exec[style] { color: var(--brown); background: var(--gold) !important; background-image: radial-gradient(circle at 12% 18%, rgba(255,255,255,.35), transparent 40%), repeating-linear-gradient(115deg, rgba(255,255,255,.08) 0 2px, transparent 2px 22px) !important; box-shadow: 0 0 0 1px rgba(59,35,20,.15), 0 14px 32px rgba(59,35,20,.18); padding-bottom: 28px !important; }
-.exec-k { display: inline-block; color: #fff; background: var(--green); padding: 6px 14px; border-radius: 8px; transform: rotate(-1.5deg); box-shadow: 0 4px 10px rgba(0,0,0,.15); }
-.exec h3 { color: var(--brown); line-height: 1.2; }
-.exec-side > small { color: var(--brown); }
-.exec-side div { background: rgba(255,255,255,.55); border-color: rgba(59,35,20,.25); }
-.exec-side b { color: var(--brown); }
-.exec-side span { color: #5c4430; }
-.exec .find { background: #fffdf8; box-shadow: 0 6px 16px rgba(59,35,20,.15); }
-details.notes { color: #4d4538; background: #fffdf8; border-color: #ebe2cf; }
-details.notes summary { color: var(--green-d); }
-.side { background: linear-gradient(170deg, #1b1410 0%, #123b21 45%, #0c6d35 100%) !important; }
-.side-fill { background: linear-gradient(180deg, var(--gold), var(--e2) 50%, var(--e1)); }
-.side-a.on { box-shadow: 0 6px 16px rgba(0,0,0,.25), inset 4px 0 0 var(--gold); }
-.blk-t { line-height: 1.3; }
 .card .blk-t, .blk > .blk-t { color: var(--green-d); }
 .card .blk-t small, .blk > .blk-t small { color: var(--muted); }
-.blk > .blk-t small { color: #6b6355; }
-.cover-t .cover-chips { display: flex; flex-wrap: wrap; }
-.ch h4, .ch h4 small, .tile small, .tile span { line-height: 1.3; }
-.stage small, .kc-i span { line-height: 1.35; }
+.card .seg { background: #f1efe8; border-color: #e3dfd3; }
+.card .seg button { color: #55625a; }
+.card .seg button[aria-pressed="true"] { background: var(--green); color: #fff; }
+.card .tbl-wrap.scroll th { background: #fff; }
+.cre { background: #fff; border-color: #e7e3d9; }
+.cre-camp { color: var(--e2) !important; }
+.cre-tog { background: var(--green); color: #fff; }
+.aud > div, .gc { background: #f7f5ef; border: 1px solid #eeeae0; }
+.tip { background: #fff; }
+.tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* Hallazgos: blanco con rombos y tarjetas de borde de color */
+.exec, .exec[style] { color: var(--ink); background: #fff !important; box-shadow: 0 0 0 1px #e7e3d9, 0 10px 26px rgba(23,48,31,.09) !important; padding-bottom: 28px !important; }
+.exec::before { content: ""; position: absolute; right: 120px; top: 6px; width: 150px; height: 96px; background: url(img/rombos.webp) right top / contain no-repeat; }
+.exec-k { color: var(--e2); }
+.exec h3 { color: var(--green-d); line-height: 1.2; }
+.exec-logo { box-shadow: 0 0 0 1px #e7e3d9; }
+.exec-side > small { color: var(--e2); }
+.exec-side div { background: #0a6a33 url(img/textura.webp) center / 600px auto; border: 0; }
+.exec-side b { color: #fff; }
+.exec-side span { color: rgba(255,255,255,.85); }
+.exec .find { background: #f7f5ef; box-shadow: none; border: 1px solid #ebe7dc; border-left: 5px solid var(--c); }
+/* Alcance por campaña */
+.cmp1 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 28px; margin-top: 14px; }
+.cmp1 .hb { grid-template-columns: minmax(0, 230px) minmax(0, 1fr) 84px; font-size: 12.5px; }
+.cmp1 .hb > span { text-align: left; }
+.cmp1 .hb > span b { display: block; font-weight: 700; line-height: 1.25; }
+.cmp1 .hb > span small { display: block; font-size: 11px; color: var(--muted); }
+.cmp1 .hb div { height: 13px; }
+details.notes { color: #4f5b53; background: #fff; border-color: #e7e3d9; }
+details.notes summary { color: var(--green-d); }
+.blk-t { line-height: 1.3; }
+.back-t { color: #fff; left: 40%; right: 6%; top: 26%; }
+.back-t small { color: var(--gold); }
+.back-t b { font-size: 10cqw; }
+.back-t i { color: #fff; }
+@media (max-width: 1180px) { .cmp1 { grid-template-columns: 1fr; } }
 @media (max-width: 760px) {
+  .cover-t { left: 14%; right: 26%; top: 14%; }
   .cover-t .cover-chips { display: none; }
+  .tiles { grid-template-columns: 1fr; }
+  .hero::before, .camp-h::after, .exec::before { display: none; }
+  .camp-h .camp-st { margin-right: 0; }
+  .cmp1 .hb { grid-template-columns: minmax(0, 1fr) 76px; row-gap: 4px; }
+  .cmp1 .hb > span { grid-column: 1 / -1; }
   .cre-body span { font-size: 9.5px; letter-spacing: .02em; }
   .cre-body b { font-size: 11.5px; }
   .cre-body { padding: 9px 9px 11px; }
   .prog-l span:nth-child(2) { display: none; }
+  .exec { padding-bottom: 22px !important; }
 }
 @media (max-width: 400px) {
   .cre-body > div:not(.cre-name) { flex-direction: column; gap: 0; }
   .cre-body b { white-space: normal; }
-  .cover-t span { font-size: 5cqw; }
-  .exec { padding-bottom: 22px !important; }
-  .camp-h::after { display: none; }
 }
 </style>
 <!-- Textos justificados y sin guiones -->

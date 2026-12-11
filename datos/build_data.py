@@ -4,13 +4,14 @@ raw = json.load(open(sys.argv[1]))['values']
 out = sys.argv[2]
 f = lambda x: float(x) if x not in (None, '') else 0.0
 G = lambda r, i: r[i] if len(r) > i else ''
-GRUPO = [('boost', r'BOOST_CONTENIDO'), ('astro', r'ASTRO'), ('cerveza', r'CERVEZA'), ('sabor', r'SABOR'), ('conciertos', r'OZUNA|CONCIERTO')]
+GRUPO = [('conciertos', r'BOOST_CONTENIDO_MAY'), ('boost', r'BOOST_CONTENIDO'), ('astro', r'ASTRO'), ('cerveza', r'CERVEZA'), ('sabor', r'SABOR'), ('conciertos', r'OZUNA|CONCIERTO')]
 def grupo(c):
     for g, p in GRUPO:
         if re.search(p, c): return g
     return 'otros'
 MESN = {'MAY': 'mayo', 'AGO': 'agosto', 'SEPTIEMBRE': 'septiembre', 'OCT': 'octubre', 'NOV': 'noviembre'}
 def corto(c):
+    if 'BOOST_CONTENIDO_MAY' in c: return 'Concierto Romeo Santos y Prince Royce'
     if 'BOOST_CONTENIDO' in c:
         m = re.search(r'CONTENIDO_(MAY|AGO|SEPTIEMBRE|OCT|NOV)', c); return 'Boost de contenido · ' + MESN[m.group(1)].capitalize()
     if 'BOOST_ASTRO' in c: return 'Astro Awards · Boost'
