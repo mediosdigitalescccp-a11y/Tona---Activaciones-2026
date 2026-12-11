@@ -1,3 +1,4 @@
+import os
 """Genera datos.js desde el volcado de la hoja "Data Toña 2026 - Activaciones" (Data_Activaciones_FB_Ads!A1:BO)."""
 import json, sys, re, collections
 raw = json.load(open(sys.argv[1]))['values']
@@ -91,6 +92,9 @@ cl = sorted(camps.values(), key=lambda o: o['desde'])
 A = {c: {k: sorted(([n] + v for n, v in d.items()), key=lambda x: -x[1]) for k, d in a.items()} for c, a in aud.items()}
 fechas = sorted({d['fecha'] for d in diario})
 AA = {c: [[ad, cj, {k: sorted(([n] + v for n, v in d.items()), key=lambda x: -x[1]) for k, d in a.items()}] for ad, cj, a in l] for c, l in audads.items()}
+# Imagen de cada creativo por campaña y anuncio (nunca solo por nombre: hay anuncios con el mismo nombre en campañas distintas)
+IMG = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'imagenes.json')))
+for o in cre.values(): o['img'] = IMG.get(o['campana'] + '|' + o['anuncio'], ''); o.pop('url', None)
 data = {'actualizado': max(fechas), 'corte': '2026-12-11', 'campanas': cl, 'diario': diario, 'creativos': list(cre.values()), 'audiencia': A}
 open(out, 'w').write('window.TA_DATA = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
 for o in cl: print(o['grupo'], o['nombre'], o['desde'], o['hasta'], o['dias'], int(o['alcance']))
