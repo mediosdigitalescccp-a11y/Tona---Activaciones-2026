@@ -1,101 +1,72 @@
-import os
-"""Genera datos.js desde el volcado de la hoja "Data Toña 2026 - Activaciones" (Data_Activaciones_FB_Ads!A1:BO)."""
-import json, sys, re, collections
+"""Genera datos.js desde "Data Toña 2026 - Activaciones" (Data_Activaciones_FB_Ads!A1:CF).
+Cada campaña del dashboard es una campaña o un conjunto de anuncios de Meta, con su alcance, frecuencia y CPM reales (tabla Q:T de la hoja)."""
+import json, sys, re, os, collections
 raw = json.load(open(sys.argv[1]))['values']
 out = sys.argv[2]
-f = lambda x: float(x) if x not in (None, '') else 0.0
-G = lambda r, i: r[i] if len(r) > i else ''
-GRUPO = [('conciertos', r'BOOST_CONTENIDO_MAY'), ('boost', r'BOOST_CONTENIDO'), ('astro', r'ASTRO'), ('cerveza', r'CERVEZA'), ('sabor', r'SABOR'), ('conciertos', r'OZUNA|CONCIERTO')]
-def grupo(c):
-    for g, p in GRUPO:
-        if re.search(p, c): return g
-    return 'otros'
-MESN = {'MAY': 'mayo', 'AGO': 'agosto', 'SEPTIEMBRE': 'septiembre', 'OCT': 'octubre', 'NOV': 'noviembre'}
-def corto(c):
-    if 'BOOST_CONTENIDO_MAY' in c: return 'Concierto Romeo Santos y Prince Royce'
-    if 'BOOST_CONTENIDO' in c:
-        m = re.search(r'CONTENIDO_(MAY|AGO|SEPTIEMBRE|OCT|NOV)', c); return 'Boost de contenido · ' + MESN[m.group(1)].capitalize()
-    if 'BOOST_ASTRO' in c: return 'Astro Awards · Boost'
-    if 'ASTRO' in c: return 'Astro Awards · Premio'
-    if 'CERVEZA' in c: return 'Día de la Cerveza'
-    if 'SABOR' in c:
-        m = re.search(r'SABOR_([A-ZÁÉÍÓÚÑ]+)', c); return 'Toña Sabor · ' + m.group(1).capitalize()
-    if 'OZUNA' in c: return 'Concierto Ozuna'
-    return c
-OBJ = lambda c: 'Alcance' if '_RCH_' in c else 'Interacción' if '_ENG_' in c else 'Always On' if '_AON_' in c else '—'
-diario, cre, aud, audad = [], collections.OrderedDict(), {}, {}
+f = lambda x: float(str(x).replace(',', '')) if x not in (None, '') else 0.0
+G = lambda r, i: r[i].strip() if len(r) > i and r[i] else ''
+
+# (grupo, nombre, patrón de campaña, patrón de conjunto, clave en la tabla de alcance)
+U = [
+    ('conciertos', 'Concierto Romeo Santos y Prince Royce', r'BOOST_CONTENIDO_MAY', None, 'CCN_TOÑA_BOOST_CONCIERTOS'),
+    ('astro', 'Astro Awards · Premio', r'^CCN_TOÑA_RCH_ASTRO-AWARDS', None, 'CCN_TOÑA_RCH_ASTRO-AWARDS_JUNIO_2026'),
+    ('astro', 'Astro Awards · Boost', r'BOOST_ASTRO', None, 'CCN_TOÑA_RCH_BOOST_ASTRO-AWARDS_JUNIO_2026'),
+    ('cerveza', 'Día de la Cerveza', r'CERVEZA', None, 'CCN_TOÑA_RCH_DIA_DE_LA_CERVEZA_AGO_2026'),
+    ('sabor', 'Toña Sabor · Granada', r'RCH_TOÑA_SABOR_GRANADA', None, 'CCN_TOÑA_RCH_TOÑA_SABOR_GRANADA'),
+    ('sabor', 'Toña Sabor · Recap Granada', None, r'ENG_TOÑA_SABOR_GRANADA_INTERESES', 'CCN_TOÑA_ENG_TOÑA_SABOR_GRANADA_INTERESES'),
+    ('conciertos', 'Dinámica concierto Romeo Santos y Prince Royce', None, r'ROMEO_SANTOS', 'CCN_TOÑA_ENG_ROMEO_SANTOS_INTERESES'),
+    ('boost', 'Boost de contenido · Agosto', None, r'EXPECTATIVA_LATAS', 'CCN_TOÑA_ENG_EXPECTATIVA_LATAS_INTERESES'),
+    ('conciertos', 'Recap concierto Romeo Santos y Prince Royce', None, r'RECAP_CONCIERTO', 'CCN_TOÑA_ENG_TOÑA_RECAP_CONCIERTO_INTERESES'),
+    ('boost', 'Boost de contenido · Septiembre', None, r'VID_EXPECTATIVA', 'CCN_TOÑA_ENG_VID_EXPECTATIVA'),
+    ('sabor', 'Toña Sabor · Masaya', r'RCH_TOÑA_SABOR_MASAYA', None, 'CCN_TOÑA_RCH_TOÑA_SABOR_MASAYA'),
+    ('conciertos', 'Concierto Ozuna', r'OZUNA', None, 'CCN_TOÑA_RCH_TOÑA_OZUNA_SEPTIEMBRE'),
+    ('sabor', 'Toña Sabor · Recap Masaya', None, r'RECAP_TS_MASAYA', 'CCN_TOÑA_ENG_RECAP_TS_MASAYA'),
+    ('boost', 'Boost de contenido · Octubre', None, r'CONTENIDO_LATAS', 'CCN_ENG_TOÑA_CONTENIDO_LATAS'),
+    ('boost', 'Boost de contenido · Dinámica octubre', None, r'BOOST_DINÁMICA', 'CCN_ENG_TOÑA_BOOST_DINÁMICA'),
+    ('conciertos', 'Recap concierto Beéle', None, r'RECAP_BEELE', 'CCN_ENG_TOÑA_CONTENIDO_RECAP_BEELE'),
+    ('sabor', 'Toña Sabor · León', r'RCH_TOÑA_SABOR_LEÓN', None, 'CCN_TOÑA_RCH_TOÑA_SABOR_LEÓN_NOV_2026'),
+    ('sabor', 'Toña Sabor · Contenido León', None, r'ENG_TS_LEON', 'CCN_TOÑA_ENG_TS_LEON_NOV_2026'),
+    ('boost', 'Boost de contenido · Noviembre', None, r'ENG_CONTENIDO_(FB|IG)$', 'CCN_TOÑA_ENG_CONTENIDO_FB y CCN_TOÑA_ENG_CONTENIDO_IG'),
+]
+def unidad(c, a):
+    for gr, nom, pc, pa, k in U:
+        if (pc is None or re.search(pc, c)) and (pa is None or re.search(pa, a)): return k
+    raise SystemExit('Sin campaña del dashboard para: %s | %s' % (c, a))
+OBJ = lambda c: 'Alcance' if '_RCH_' in c else 'Always On' if '_AON_' in c else 'Interacción' if '_ENG_' in c else '—'
+
+# Alcance, frecuencia y CPM reales por campaña o conjunto (tabla Q:T)
+ALC = {G(r, 16): (f(G(r, 17)), f(G(r, 18)), f(G(r, 19))) for r in raw[1:] if G(r, 16) and G(r, 17)}
+diario, cre, aud, camp_of = collections.OrderedDict(), collections.OrderedDict(), {}, {}
 for r in raw[1:]:
     if G(r, 1) and G(r, 2):
-        c = r[2]
-        diario.append({'fecha': r[1], 'campana': c, 'grupo': grupo(c), 'alcance': f(G(r, 3)), 'impresiones': f(G(r, 4)), 'interacciones': f(G(r, 5)), 'clics': f(G(r, 7)), 'comentarios': f(G(r, 8)), 'costo': f(G(r, 10)), 'reproducciones': f(G(r, 11)), 'reacciones': f(G(r, 12)), 'thruplay': f(G(r, 13))})
-    if G(r, 16) and G(r, 17):
-        k = (r[17], r[18]); o = cre.setdefault(k, {'campana': r[17], 'anuncio': r[18], 'url': '', 'impresiones': 0, 'interacciones': 0, 'comentarios': 0, 'desde': r[16], 'hasta': r[16]})
-        if G(r, 19) and (not o['url'] or r[16] >= o['hasta']): o['url'] = r[19]
-        o['impresiones'] += f(G(r, 21)); o['interacciones'] += f(G(r, 22)); o['comentarios'] += f(G(r, 24))
-        o['desde'] = min(o['desde'], r[16]); o['hasta'] = max(o['hasta'], r[16])
-    # Demográficos por anuncio: segmento, campaña, conjunto, anuncio, alcance, impresiones, interacciones, comentarios
-    for dim, i in (('genero', 31), ('edad', 41), ('region', 51)):
+        k = unidad(r[2], G(r, 3)); camp_of.setdefault(k, r[2])
+        o = diario.setdefault((r[1], k), {'fecha': r[1], 'campana': k, 'alcance': 0, 'impresiones': 0, 'interacciones': 0, 'clics': 0, 'comentarios': 0, 'costo': 0, 'reproducciones': 0, 'reacciones': 0, 'thruplay': 0})
+        o['alcance'] = max(o['alcance'], f(G(r, 4)))
+        for n, i in (('impresiones', 5), ('interacciones', 6), ('clics', 8), ('comentarios', 9), ('costo', 11), ('reproducciones', 12), ('reacciones', 13), ('thruplay', 14)): o[n] += f(G(r, i))
+    if G(r, 23) and G(r, 24):
+        k = unidad(r[24], G(r, 25)); ad = G(r, 26)
+        o = cre.setdefault((k, ad), {'campana': k, 'anuncio': ad, 'old': r[24], 'impresiones': 0, 'interacciones': 0, 'comentarios': 0, 'desde': r[23], 'hasta': r[23]})
+        o['impresiones'] += f(G(r, 29)); o['interacciones'] += f(G(r, 30)); o['comentarios'] += f(G(r, 32))
+        o['desde'] = min(o['desde'], r[23]); o['hasta'] = max(o['hasta'], r[23])
+    for dim, i in (('genero', 38), ('edad', 48), ('region', 58)):
         if G(r, i) and G(r, i + 1):
-            k = re.sub(r' Department$', '', r[i]); ad = G(r, i + 3)
-            a = audad.setdefault((r[i + 1], ad), {'conjunto': G(r, i + 2), 'genero': {}, 'edad': {}, 'region': {}})
-            v = a[dim].setdefault(k, [0, 0, 0, 0])
+            k = unidad(r[i + 1], G(r, i + 2)); seg = re.sub(r' Department$', '', r[i].strip())
+            v = aud.setdefault(k, {'genero': {}, 'edad': {}, 'region': {}})[dim].setdefault(seg, [0, 0, 0, 0])
             for j in range(4): v[j] += f(G(r, i + 4 + j))
-# Recaps de conciertos pautados dentro de los boosts de agosto y octubre: se separan por anuncio y pasan a Conciertos.
-# Inversión y alcance por anuncio tomados del Administrador de anuncios (la hoja no trae costo ni alcance único por anuncio).
-RECAP = [
-    (r'RECAP_CONCIERTO', 'CCN_TOÑA_ENG_RECAP_CONCIERTO_ROMEO_PRINCE_2026', 'Recap concierto Romeo Santos y Prince Royce', 93537, {'BOOST_IG_RECAP_CONCIERTO': 46.85, 'BOOST_FB_RECAP_CONCIERTO': 100.03}),
-    (r'DINAMICA_ROMEO', 'CCN_TOÑA_ENG_DINAMICA_ROMEO_PRINCE_2026', 'Dinámica concierto Romeo Santos y Prince Royce', 90792, {'BOOST_IG_DINAMICA_ROMEO': 87.10, 'BOOST_FB_DINAMICA_ROMEO': 62.89}),
-    (r'RECAP[_ ]BEELE', 'CCN_TOÑA_ENG_RECAP_CONCIERTO_BEELE_2026', 'Recap concierto Beéle', 85905, {'BOOST_FB_RECAP_BEELE': 87.75, 'BOOST_IG_RECAP BEELE': 112.06}),
-]
-def recap(ad):
-    for pat, cid, nom, alc, gasto in RECAP:
-        if re.search(pat, ad): return cid, gasto.get(ad, 0)
-    return None, 0
-adimp = collections.Counter()
-for r in raw[1:]:
-    if G(r, 16) and G(r, 17) and recap(r[18])[0]: adimp[r[18]] += f(G(r, 21))
-vd = collections.OrderedDict()
-for r in raw[1:]:
-    if not (G(r, 16) and G(r, 17)): continue
-    cid, gasto = recap(r[18])
-    if not cid: continue
-    imp = f(G(r, 21)); costo = gasto * imp / adimp[r[18]] if adimp[r[18]] else 0
-    o = vd.setdefault((r[16], cid), {'fecha': r[16], 'campana': cid, 'grupo': 'conciertos', 'alcance': 0, 'impresiones': 0, 'interacciones': 0, 'clics': 0, 'comentarios': 0, 'costo': 0, 'reproducciones': 0, 'reacciones': 0, 'thruplay': 0})
-    o['alcance'] = max(o['alcance'], f(G(r, 20))); o['impresiones'] += imp; o['interacciones'] += f(G(r, 22)); o['comentarios'] += f(G(r, 24)); o['costo'] += costo
-    for d in diario:
-        if d['fecha'] == r[16] and d['campana'] == r[17]:
-            d['impresiones'] -= imp; d['interacciones'] -= f(G(r, 22)); d['comentarios'] -= f(G(r, 24)); d['costo'] -= costo
-    cre[(r[17], r[18])]['campana'] = cid
-diario += list(vd.values())
-audads = {}
-for (c, ad), a in audad.items():
-    cid = recap(ad)[0] or c
-    audads.setdefault(cid, []).append([ad, a['conjunto'], {d: a[d] for d in ('genero', 'edad', 'region')}])
-    t = aud.setdefault(cid, {'genero': {}, 'edad': {}, 'region': {}})
-    for d in ('genero', 'edad', 'region'):
-        for k, v in a[d].items():
-            w = t[d].setdefault(k, [0, 0, 0, 0])
-            for j in range(4): w[j] += v[j]
-for cid in audads: audads[cid].sort(key=lambda x: -sum(v[1] for v in x[2]['genero'].values()))
-# Alcance único de cada campaña (campañas completas, sin duplicar usuarios entre anuncios); los demográficos ahora vienen por anuncio.
-ALC = {'CCN_TOÑA_RCH_BOOST_CONTENIDO_MAY_2026': 343234, 'CCN_TOÑA_RCH_ASTRO-AWARDS_JUNIO_2026': 1258597, 'CCN_TOÑA_RCH_BOOST_ASTRO-AWARDS_JUNIO_2026': 1003874, 'CCN_TOÑA_RCH_DIA_DE_LA_CERVEZA_AGO_2026': 736620, 'CCN_TOÑA_RCH_TOÑA_SABOR_GRANADA': 641490, 'CCN_TOÑA_ENG_BOOST_CONTENIDO_AGO_2026': 370510, 'CCN_TOÑA_AON_BOOST_CONTENIDO_SEPTIEMBRE': 350051, 'CCN_TOÑA_RCH_TOÑA_SABOR_MASAYA': 455589, 'CCN_TOÑA_RCH_TOÑA_OZUNA_SEPTIEMBRE': 137245, 'CCN_TOÑA_ENG_BOOST_CONTENIDO_OCT_2026': 402130, 'CCN_TOÑA_RCH_TOÑA_SABOR_LEÓN_NOV_2026': 580471, 'CCN_TOÑA_ENG_BOOST_CONTENIDO_NOV_2026': 526204}
-camps = {}
-for d in diario:
-    o = camps.setdefault(d['campana'], {'id': d['campana'], 'grupo': d['grupo'], 'nombre': corto(d['campana']), 'objetivo': OBJ(d['campana']), 'desde': d['fecha'], 'hasta': d['fecha'], 'dias': set()})
-    o['desde'] = min(o['desde'], d['fecha']); o['hasta'] = max(o['hasta'], d['fecha']); o['dias'].add(d['fecha'])
-for c, o in camps.items():
-    o['dias'] = len(o['dias'])
-    o['alcance'] = ALC.get(c, 0)
-    for pat, cid, nom, alc, gasto in RECAP:
-        if c == cid: o['nombre'] = nom; o['alcance'] = alc; o['parcial'] = True
-cl = sorted(camps.values(), key=lambda o: o['desde'])
-A = {c: {k: sorted(([n] + v for n, v in d.items()), key=lambda x: -x[1]) for k, d in a.items()} for c, a in aud.items()}
-fechas = sorted({d['fecha'] for d in diario})
-AA = {c: [[ad, cj, {k: sorted(([n] + v for n, v in d.items()), key=lambda x: -x[1]) for k, d in a.items()}] for ad, cj, a in l] for c, l in audads.items()}
-# Imagen de cada creativo por campaña y anuncio (nunca solo por nombre: hay anuncios con el mismo nombre en campañas distintas)
+diario = sorted(diario.values(), key=lambda d: (d['fecha'], d['campana']))
+cl = []
+for gr, nom, pc, pa, k in U:
+    ds = [d for d in diario if d['campana'] == k]
+    if not ds: continue
+    a, fr, cpm = ALC[k]
+    for d in ds: d['grupo'] = gr
+    cl.append({'id': k, 'grupo': gr, 'nombre': nom, 'objetivo': OBJ(camp_of[k]), 'desde': ds[0]['fecha'], 'hasta': ds[-1]['fecha'], 'dias': len({d['fecha'] for d in ds}), 'alcance': a, 'frecuencia': fr, 'cpm': cpm})
+cl.sort(key=lambda o: o['desde'])
+# Imagen de cada creativo fijada por campaña de Meta y anuncio (nunca solo por nombre)
 IMG = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'imagenes.json')))
-for o in cre.values(): o['img'] = IMG.get(o['campana'] + '|' + o['anuncio'], ''); o.pop('url', None)
-data = {'actualizado': max(fechas), 'corte': '2026-12-11', 'campanas': cl, 'diario': diario, 'creativos': list(cre.values()), 'audiencia': A}
+for o in cre.values(): o['img'] = IMG.get(o.pop('old') + '|' + o['anuncio'], '')
+A = {c: {k: sorted(([n] + v for n, v in d.items()), key=lambda x: -x[1]) for k, d in a.items()} for c, a in aud.items()}
+data = {'actualizado': max(d['fecha'] for d in diario), 'corte': '2026-12-11', 'campanas': cl, 'diario': diario, 'creativos': list(cre.values()), 'audiencia': A}
 open(out, 'w').write('window.TA_DATA = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
-for o in cl: print(o['grupo'], o['nombre'], o['desde'], o['hasta'], o['dias'], int(o['alcance']))
-print(len(diario), 'filas diarias,', len(cre), 'creativos')
+for o in cl: print(o['grupo'], o['nombre'], o['desde'], o['hasta'], o['dias'], int(o['alcance']), o['frecuencia'], o['cpm'])
+print(len(diario), 'filas diarias,', len(cre), 'creativos,', sum(1 for o in cre.values() if not o['img']), 'sin imagen')
