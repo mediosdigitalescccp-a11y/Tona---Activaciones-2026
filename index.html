@@ -450,6 +450,143 @@ details.notes summary { color: #fff; }
 .side-bar { position: relative; display: block; }
 @media (max-width: 760px) { .cover-t { left: 44%; top: 12%; } .cmp { grid-template-columns: 1fr; } .cmp .hb { grid-template-columns: minmax(0, 130px) minmax(0, 1fr) 64px; } }
 </style>
+<style id="tema-activaciones">
+/* Tema Activaciones 2026: cerveza dorada, espuma, luces ámbar y madera */
+:root { --e1: #0b7a3a; --e2: #c8202f; --e3: #e39a00; --e4: #13808f; --e5: #e0621f; --green: #0b6b3a; --green-d: #07522a; --gold: #f2b705; --amber: #e08a00; --amber-d: #8a3d05; --brown: #24130a; --ink: #2b1a0e; }
+body { color: var(--ink); background: linear-gradient(180deg, #f3dfae, #ecd093) fixed; }
+
+.nav { background: linear-gradient(90deg, #1d0f06, #3a1d08); border-bottom: 3px solid var(--amber); }
+.nav a.on { background: var(--gold); color: var(--brown); }
+/* Portada: botella sobre madera y luces */
+.cover { background: #1d0f06; box-shadow: 0 14px 34px rgba(60,28,6,.28) !important; }
+.cover-t { left: 56%; right: 3%; top: 4.5%; bottom: auto; text-align: center; color: #fff; text-shadow: none; line-height: 1.1; background: rgba(29,15,6,.8); border: 1px solid rgba(242,183,5,.45); border-radius: 1.6cqw; padding: 1.4cqw 2cqw 1.6cqw; backdrop-filter: blur(3px); }
+.cover-t small { display: none; }
+.cover-t b { display: inline; font-size: 6.2cqw; color: #fff; letter-spacing: -.01em; }
+.cover-t em { display: inline-block; font-style: normal; font-weight: 900; font-size: 5.6cqw; color: var(--brown); background: linear-gradient(180deg, #ffd24a, #f0a400); padding: .2cqw 1.8cqw; border-radius: 1.4cqw; margin-left: 1.2cqw; vertical-align: .2cqw; }
+.cover-t span { color: #f6e3bf; font-size: 2.3cqw; margin-top: 1cqw; }
+.cover-t .cover-chips { display: none !important; }
+.cover-t .cover-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: .8cqw; margin-top: 1cqw; }
+.cover-chips i { white-space: nowrap; line-height: 1.25; font-size: 1.45cqw; padding: .5cqw 1.4cqw; background: rgba(255,255,255,.08); color: #fff; border: 1.5px solid var(--c, var(--gold)); }
+.cover-chips i:nth-child(1) { --c: #3fbf6e; } .cover-chips i:nth-child(2) { --c: #ff5a63; } .cover-chips i:nth-child(3) { --c: #ffc21a; } .cover-chips i:nth-child(4) { --c: #3cc3d2; } .cover-chips i:nth-child(5) { --c: #ff8a4c; }
+.cover-um { right: 2.5%; left: auto; transform: none; top: auto; bottom: 4%; filter: none; background: rgba(29,15,6,.75); border-radius: 10px; padding: 6px 10px; }
+/* Bloques oscuros con luces ámbar */
+.hero, .camp-h, .side { background: linear-gradient(90deg, rgba(24,12,4,.95) 0%, rgba(24,12,4,.86) 45%, rgba(24,12,4,.45) 100%), url(img/b_bokeh.webp) right center / cover no-repeat, #1d0f06 !important; box-shadow: 0 14px 30px rgba(60,28,6,.22) !important; }
+.side { background: linear-gradient(180deg, rgba(24,12,4,.9), rgba(24,12,4,.8)), url(img/b_bokeh.webp) center / cover, #1d0f06 !important; }
+.hero::before, .camp-h::after { display: none; }
+.hero::after { background: linear-gradient(90deg, #f7d36b, var(--gold), var(--amber), var(--amber-d)); }
+.camp-h::before { width: 8px; }
+.camp-n { box-shadow: 0 0 0 3px var(--gold), 0 8px 18px rgba(0,0,0,.35); }
+.tag.gold, .camp-st.live, .side-live { background: var(--gold); color: var(--brown); }
+.camp-stats div { background: rgba(255,255,255,.08); border-color: rgba(242,183,5,.35); }
+.hero h1, .hero .lead, .camp-h p, .camp-h small { line-height: 1.3; }
+.side-a.on { color: var(--brown); box-shadow: 0 6px 16px rgba(0,0,0,.3), inset 4px 0 0 var(--amber); }
+.side-fill { background: linear-gradient(180deg, #ffd24a, var(--amber)); }
+/* Tarjetas color espuma */
+.card, .tile, .ch { --fg: var(--ink); --muted: #7a6656; --line: #efe3cc; --panel-2: #fdf8ee; color: var(--fg); background: #fff; border: 1px solid #efe3cc; box-shadow: 0 6px 18px rgba(120,70,10,.08); }
+.tile { border-top: 5px solid var(--c); }
+.ch { border-top: 5px solid var(--cc); }
+.card .blk-t, .blk > .blk-t { color: var(--amber-d); }
+.card .blk-t small, .blk > .blk-t small { color: var(--muted); }
+.card .seg { background: #fbf1de; border-color: #efe0c2; }
+.card .seg button { color: #6d5643; }
+.card .seg button[aria-pressed="true"] { background: linear-gradient(180deg, #f3b21a, var(--amber)); color: var(--brown); }
+.card .tbl-wrap.scroll th { background: #fff; }
+.cre { background: #fff; border-color: #efe3cc; }
+.cre-camp { color: var(--amber-d) !important; }
+.cre-tog { background: var(--amber); color: var(--brown); }
+.aud > div, .gc { background: #fdf8ee; border: 1px solid #f3e8d2; }
+.tip { background: #fff; }
+.tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* Hallazgos sobre burbujas de cerveza */
+.exec, .exec[style] { color: var(--ink); background: linear-gradient(180deg, rgba(255,250,238,.95), rgba(255,246,226,.9)), url(img/b_burbujas.webp) center / cover !important; box-shadow: 0 0 0 1px #efe0c2, 0 10px 26px rgba(120,70,10,.12) !important; padding-bottom: 28px !important; }
+.exec::before { display: none; }
+.exec-k { color: var(--e2); }
+.exec h3 { color: var(--amber-d); line-height: 1.2; }
+.exec-logo { box-shadow: 0 0 0 1px #efe0c2; }
+.exec-side > small { color: var(--e2); }
+.exec-side div { background: linear-gradient(90deg, rgba(36,19,10,.55), rgba(36,19,10,.25)), url(img/b_chorro.webp) center / cover; border: 0; }
+.exec-side b { color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.45); }
+.exec-side span { color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.5); }
+.exec .find { background: rgba(255,255,255,.92); box-shadow: none; border: 1px solid #f0e2c6; border-left: 5px solid var(--c); }
+/* Alcance por campaña */
+.cmp1 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 28px; margin-top: 14px; }
+.cmp1 .hb { grid-template-columns: minmax(0, 230px) minmax(0, 1fr) 84px; font-size: 12.5px; }
+.cmp1 .hb > span { text-align: left; }
+.cmp1 .hb > span b { display: block; font-weight: 700; line-height: 1.25; }
+.cmp1 .hb > span small { display: block; font-size: 11px; color: var(--muted); }
+.cmp1 .hb div { height: 13px; }
+details.notes { color: #5f4c3d; background: rgba(255,255,255,.95); border-color: #efe3cc; }
+.blk > .blk-t { background: rgba(255,255,255,.92); display: inline-block; padding: 8px 14px; border-radius: 12px; box-shadow: 0 4px 12px rgba(120,70,10,.1); }
+.foot { background: rgba(255,255,255,.92); border-radius: 14px; padding: 14px 18px; }
+details.notes summary { color: var(--amber-d); }
+.blk-t { line-height: 1.3; }
+/* Cierre: espuma y cerveza */
+.back { background: #fff; }
+.back-t { display: none !important; }
+.back figcaption { position: static !important; transform: none !important; justify-content: center; border-radius: 0 !important; box-shadow: none !important; }
+.back-t { color: var(--brown); left: 50%; right: 5%; top: auto; bottom: 22%; text-align: right; text-shadow: 0 1px 10px rgba(255,220,120,.6); }
+.back-t small { color: var(--amber-d); }
+.back-t b { font-size: 10cqw; color: #fff; text-shadow: 0 3px 14px rgba(120,50,0,.55); }
+.back-t i { color: var(--brown); }
+.back figcaption { background: rgba(36,19,10,.85) !important; border-color: rgba(242,183,5,.5) !important; }
+@media (max-width: 1180px) { .cmp1 { grid-template-columns: 1fr; } }
+@media (max-width: 760px) {
+  .cover-t { left: 50%; right: 2%; padding: 1.4cqw 1.6cqw; }
+  .cover-t b { font-size: 5.4cqw; } .cover-t em { font-size: 4.8cqw; }
+  .cover-t span, .cover-t .cover-chips { display: none; }
+  .cover-um { padding: 3px 6px; } .cover-um img { max-height: 16px; }
+  .tiles { grid-template-columns: 1fr; }
+  .cmp1 .hb { grid-template-columns: minmax(0, 1fr) 76px; row-gap: 4px; }
+  .cmp1 .hb > span { grid-column: 1 / -1; }
+  .cre-body span { font-size: 9.5px; letter-spacing: .02em; }
+  .cre-body b { font-size: 11.5px; }
+  .cre-body { padding: 9px 9px 11px; }
+  .prog-l span:nth-child(2) { display: none; }
+  .exec { padding-bottom: 22px !important; }
+}
+@media (max-width: 400px) {
+  .cre-body > div:not(.cre-name) { flex-direction: column; gap: 0; }
+  .cre-body b { white-space: normal; }
+}
+
+/* Portada: banner de marca completo con franja de título */
+.cover { background: linear-gradient(90deg, #1d0f06, #3a1d08) !important; line-height: 1.2; }
+.cover > img { width: 100%; height: auto; display: block; }
+.cover-t { position: static !important; display: flex !important; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 16px 200px 18px 24px !important; text-align: left !important; background: none !important; border: 0 !important; border-top: 3px solid var(--amber) !important; border-radius: 0 !important; backdrop-filter: none !important; container-type: normal !important; }
+.cover-t b { font-size: 30px !important; line-height: 1; margin: 0 !important; align-self: center; }
+.cover-t em { margin: 0 !important; align-self: center; line-height: 1.1 !important; }
+.cover-t em { font-size: 26px !important; margin-left: 0 !important; padding: 2px 12px !important; border-radius: 10px !important; vertical-align: 0 !important; }
+.cover-t span:not(.cover-chips) { flex-basis: 100%; font-size: 14px !important; margin-top: 0 !important; color: #f6e3bf; }
+.cover-t .cover-chips { display: flex !important; flex-basis: 100%; justify-content: flex-start !important; gap: 8px !important; margin-top: 0 !important; }
+.cover-chips i { font-size: 12px !important; padding: 4px 12px !important; }
+.cover-um { top: auto !important; bottom: 22px !important; right: 22px !important; background: none !important; }
+.cover-um img { height: 30px !important; }
+.back figcaption { display: none !important; }
+.card, .tile, .ch { --muted: #5c4632 !important; }
+/* Tarjetas y gráficos sobre burbujas de cerveza */
+.card, .tile, .ch, .cre, details.notes, .blk > .blk-t, .foot { background: linear-gradient(rgba(255,243,212,.74), rgba(255,236,196,.8)), url(img/b_fondo.webp) center / cover !important; border-color: rgba(224,138,0,.35) !important; }
+.aud > div, .gc, .card .seg, .exec .find { background: rgba(255,250,236,.6) !important; }
+.card .tbl-wrap.scroll th { background: #fbe9c2 !important; }
+.tip { background: #fff7e6; }
+@media (max-width: 760px) {
+  .cover-t { padding: 12px 14px 54px !important; gap: 6px 10px; }
+  .cover-t b { font-size: 22px !important; } .cover-t em { font-size: 19px !important; }
+  .cover-t span:not(.cover-chips) { font-size: 12px !important; }
+  .cover-t .cover-chips { display: none !important; }
+  .cover-um { bottom: 14px !important; right: auto !important; left: 14px !important; }
+  .cover-um img { height: 22px !important; }
+}
+/* Una sola campaña: métricas en tres columnas, sin espacio vacío al centro */
+.blk .ch-tiles[style*="--n:1"] .kv { grid-template-columns: repeat(3, minmax(0, 1fr) auto); column-gap: 18px; row-gap: 8px; }
+.blk .ch-tiles[style*="--n:1"] .kv b { padding-right: 18px; border-right: 1px solid rgba(224,138,0,.3); }
+.blk .ch-tiles[style*="--n:1"] .kv b:nth-of-type(3n) { border-right: 0; padding-right: 0; }
+@media (max-width: 900px) { .blk .ch-tiles[style*="--n:1"] .kv { grid-template-columns: repeat(2, minmax(0, 1fr) auto); } .blk .ch-tiles[style*="--n:1"] .kv b:nth-of-type(3n) { border-right: 1px solid rgba(224,138,0,.3); padding-right: 18px; } .blk .ch-tiles[style*="--n:1"] .kv b:nth-of-type(2n) { border-right: 0; padding-right: 0; } }
+@media (max-width: 520px) { .blk .ch-tiles[style*="--n:1"] .kv { grid-template-columns: 1fr auto; } .blk .ch-tiles[style*="--n:1"] .kv b { border-right: 0 !important; padding-right: 0 !important; } }
+</style>
+<style>*{-webkit-hyphens:none!important;-ms-hyphens:none!important;hyphens:none!important}.jx{text-align:justify!important}
+/* Inicio de cada texto en mayúscula */
+p::first-letter,li::first-letter,td::first-letter,dd::first-letter,figcaption::first-letter,h1::first-letter,h2::first-letter,h3::first-letter,h4::first-letter,h5::first-letter,button::first-letter,label::first-letter,div::first-letter,span::first-letter,a::first-letter,b::first-letter,small::first-letter,em::first-letter{text-transform:uppercase}</style>
+<style>html{background:#f3dfae}</style>
 </head>
 <body>
 <nav class="nav" aria-label="Secciones">
@@ -535,7 +672,7 @@ details.notes summary { color: #fff; }
   </aside>
 </div>
 
-<script src="datos.js?v=11"></script>
+<script src="datos.js?v=12"></script>
 <script>
 (() => {
   const D = window.TA_DATA, R = D.diario, CA = D.campanas;
@@ -745,142 +882,8 @@ details.notes summary { color: #fff; }
   let w = innerWidth, t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { if (innerWidth !== w) { w = innerWidth; layout(); } }, 150); });
 })();
 </script>
-<style id="tema-activaciones">
-/* Tema Activaciones 2026: cerveza dorada, espuma, luces ámbar y madera */
-:root { --e1: #0b7a3a; --e2: #c8202f; --e3: #e39a00; --e4: #13808f; --e5: #e0621f; --green: #0b6b3a; --green-d: #07522a; --gold: #f2b705; --amber: #e08a00; --amber-d: #8a3d05; --brown: #24130a; --ink: #2b1a0e; }
-body { color: var(--ink); background: linear-gradient(180deg, #f3dfae, #ecd093) fixed; }
 
-.nav { background: linear-gradient(90deg, #1d0f06, #3a1d08); border-bottom: 3px solid var(--amber); }
-.nav a.on { background: var(--gold); color: var(--brown); }
-/* Portada: botella sobre madera y luces */
-.cover { background: #1d0f06; box-shadow: 0 14px 34px rgba(60,28,6,.28) !important; }
-.cover-t { left: 56%; right: 3%; top: 4.5%; bottom: auto; text-align: center; color: #fff; text-shadow: none; line-height: 1.1; background: rgba(29,15,6,.8); border: 1px solid rgba(242,183,5,.45); border-radius: 1.6cqw; padding: 1.4cqw 2cqw 1.6cqw; backdrop-filter: blur(3px); }
-.cover-t small { display: none; }
-.cover-t b { display: inline; font-size: 6.2cqw; color: #fff; letter-spacing: -.01em; }
-.cover-t em { display: inline-block; font-style: normal; font-weight: 900; font-size: 5.6cqw; color: var(--brown); background: linear-gradient(180deg, #ffd24a, #f0a400); padding: .2cqw 1.8cqw; border-radius: 1.4cqw; margin-left: 1.2cqw; vertical-align: .2cqw; }
-.cover-t span { color: #f6e3bf; font-size: 2.3cqw; margin-top: 1cqw; }
-.cover-t .cover-chips { display: none !important; }
-.cover-t .cover-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: .8cqw; margin-top: 1cqw; }
-.cover-chips i { white-space: nowrap; line-height: 1.25; font-size: 1.45cqw; padding: .5cqw 1.4cqw; background: rgba(255,255,255,.08); color: #fff; border: 1.5px solid var(--c, var(--gold)); }
-.cover-chips i:nth-child(1) { --c: #3fbf6e; } .cover-chips i:nth-child(2) { --c: #ff5a63; } .cover-chips i:nth-child(3) { --c: #ffc21a; } .cover-chips i:nth-child(4) { --c: #3cc3d2; } .cover-chips i:nth-child(5) { --c: #ff8a4c; }
-.cover-um { right: 2.5%; left: auto; transform: none; top: auto; bottom: 4%; filter: none; background: rgba(29,15,6,.75); border-radius: 10px; padding: 6px 10px; }
-/* Bloques oscuros con luces ámbar */
-.hero, .camp-h, .side { background: linear-gradient(90deg, rgba(24,12,4,.95) 0%, rgba(24,12,4,.86) 45%, rgba(24,12,4,.45) 100%), url(img/b_bokeh.webp) right center / cover no-repeat, #1d0f06 !important; box-shadow: 0 14px 30px rgba(60,28,6,.22) !important; }
-.side { background: linear-gradient(180deg, rgba(24,12,4,.9), rgba(24,12,4,.8)), url(img/b_bokeh.webp) center / cover, #1d0f06 !important; }
-.hero::before, .camp-h::after { display: none; }
-.hero::after { background: linear-gradient(90deg, #f7d36b, var(--gold), var(--amber), var(--amber-d)); }
-.camp-h::before { width: 8px; }
-.camp-n { box-shadow: 0 0 0 3px var(--gold), 0 8px 18px rgba(0,0,0,.35); }
-.tag.gold, .camp-st.live, .side-live { background: var(--gold); color: var(--brown); }
-.camp-stats div { background: rgba(255,255,255,.08); border-color: rgba(242,183,5,.35); }
-.hero h1, .hero .lead, .camp-h p, .camp-h small { line-height: 1.3; }
-.side-a.on { color: var(--brown); box-shadow: 0 6px 16px rgba(0,0,0,.3), inset 4px 0 0 var(--amber); }
-.side-fill { background: linear-gradient(180deg, #ffd24a, var(--amber)); }
-/* Tarjetas color espuma */
-.card, .tile, .ch { --fg: var(--ink); --muted: #7a6656; --line: #efe3cc; --panel-2: #fdf8ee; color: var(--fg); background: #fff; border: 1px solid #efe3cc; box-shadow: 0 6px 18px rgba(120,70,10,.08); }
-.tile { border-top: 5px solid var(--c); }
-.ch { border-top: 5px solid var(--cc); }
-.card .blk-t, .blk > .blk-t { color: var(--amber-d); }
-.card .blk-t small, .blk > .blk-t small { color: var(--muted); }
-.card .seg { background: #fbf1de; border-color: #efe0c2; }
-.card .seg button { color: #6d5643; }
-.card .seg button[aria-pressed="true"] { background: linear-gradient(180deg, #f3b21a, var(--amber)); color: var(--brown); }
-.card .tbl-wrap.scroll th { background: #fff; }
-.cre { background: #fff; border-color: #efe3cc; }
-.cre-camp { color: var(--amber-d) !important; }
-.cre-tog { background: var(--amber); color: var(--brown); }
-.aud > div, .gc { background: #fdf8ee; border: 1px solid #f3e8d2; }
-.tip { background: #fff; }
-.tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-/* Hallazgos sobre burbujas de cerveza */
-.exec, .exec[style] { color: var(--ink); background: linear-gradient(180deg, rgba(255,250,238,.95), rgba(255,246,226,.9)), url(img/b_burbujas.webp) center / cover !important; box-shadow: 0 0 0 1px #efe0c2, 0 10px 26px rgba(120,70,10,.12) !important; padding-bottom: 28px !important; }
-.exec::before { display: none; }
-.exec-k { color: var(--e2); }
-.exec h3 { color: var(--amber-d); line-height: 1.2; }
-.exec-logo { box-shadow: 0 0 0 1px #efe0c2; }
-.exec-side > small { color: var(--e2); }
-.exec-side div { background: linear-gradient(90deg, rgba(36,19,10,.55), rgba(36,19,10,.25)), url(img/b_chorro.webp) center / cover; border: 0; }
-.exec-side b { color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.45); }
-.exec-side span { color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.5); }
-.exec .find { background: rgba(255,255,255,.92); box-shadow: none; border: 1px solid #f0e2c6; border-left: 5px solid var(--c); }
-/* Alcance por campaña */
-.cmp1 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 28px; margin-top: 14px; }
-.cmp1 .hb { grid-template-columns: minmax(0, 230px) minmax(0, 1fr) 84px; font-size: 12.5px; }
-.cmp1 .hb > span { text-align: left; }
-.cmp1 .hb > span b { display: block; font-weight: 700; line-height: 1.25; }
-.cmp1 .hb > span small { display: block; font-size: 11px; color: var(--muted); }
-.cmp1 .hb div { height: 13px; }
-details.notes { color: #5f4c3d; background: rgba(255,255,255,.95); border-color: #efe3cc; }
-.blk > .blk-t { background: rgba(255,255,255,.92); display: inline-block; padding: 8px 14px; border-radius: 12px; box-shadow: 0 4px 12px rgba(120,70,10,.1); }
-.foot { background: rgba(255,255,255,.92); border-radius: 14px; padding: 14px 18px; }
-details.notes summary { color: var(--amber-d); }
-.blk-t { line-height: 1.3; }
-/* Cierre: espuma y cerveza */
-.back { background: #fff; }
-.back-t { display: none !important; }
-.back figcaption { position: static !important; transform: none !important; justify-content: center; border-radius: 0 !important; box-shadow: none !important; }
-.back-t { color: var(--brown); left: 50%; right: 5%; top: auto; bottom: 22%; text-align: right; text-shadow: 0 1px 10px rgba(255,220,120,.6); }
-.back-t small { color: var(--amber-d); }
-.back-t b { font-size: 10cqw; color: #fff; text-shadow: 0 3px 14px rgba(120,50,0,.55); }
-.back-t i { color: var(--brown); }
-.back figcaption { background: rgba(36,19,10,.85) !important; border-color: rgba(242,183,5,.5) !important; }
-@media (max-width: 1180px) { .cmp1 { grid-template-columns: 1fr; } }
-@media (max-width: 760px) {
-  .cover-t { left: 50%; right: 2%; padding: 1.4cqw 1.6cqw; }
-  .cover-t b { font-size: 5.4cqw; } .cover-t em { font-size: 4.8cqw; }
-  .cover-t span, .cover-t .cover-chips { display: none; }
-  .cover-um { padding: 3px 6px; } .cover-um img { max-height: 16px; }
-  .tiles { grid-template-columns: 1fr; }
-  .cmp1 .hb { grid-template-columns: minmax(0, 1fr) 76px; row-gap: 4px; }
-  .cmp1 .hb > span { grid-column: 1 / -1; }
-  .cre-body span { font-size: 9.5px; letter-spacing: .02em; }
-  .cre-body b { font-size: 11.5px; }
-  .cre-body { padding: 9px 9px 11px; }
-  .prog-l span:nth-child(2) { display: none; }
-  .exec { padding-bottom: 22px !important; }
-}
-@media (max-width: 400px) {
-  .cre-body > div:not(.cre-name) { flex-direction: column; gap: 0; }
-  .cre-body b { white-space: normal; }
-}
-
-/* Portada: banner de marca completo con franja de título */
-.cover { background: linear-gradient(90deg, #1d0f06, #3a1d08) !important; line-height: 1.2; }
-.cover > img { width: 100%; height: auto; display: block; }
-.cover-t { position: static !important; display: flex !important; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 16px 200px 18px 24px !important; text-align: left !important; background: none !important; border: 0 !important; border-top: 3px solid var(--amber) !important; border-radius: 0 !important; backdrop-filter: none !important; container-type: normal !important; }
-.cover-t b { font-size: 30px !important; line-height: 1; margin: 0 !important; align-self: center; }
-.cover-t em { margin: 0 !important; align-self: center; line-height: 1.1 !important; }
-.cover-t em { font-size: 26px !important; margin-left: 0 !important; padding: 2px 12px !important; border-radius: 10px !important; vertical-align: 0 !important; }
-.cover-t span:not(.cover-chips) { flex-basis: 100%; font-size: 14px !important; margin-top: 0 !important; color: #f6e3bf; }
-.cover-t .cover-chips { display: flex !important; flex-basis: 100%; justify-content: flex-start !important; gap: 8px !important; margin-top: 0 !important; }
-.cover-chips i { font-size: 12px !important; padding: 4px 12px !important; }
-.cover-um { top: auto !important; bottom: 22px !important; right: 22px !important; background: none !important; }
-.cover-um img { height: 30px !important; }
-.back figcaption { display: none !important; }
-.card, .tile, .ch { --muted: #5c4632 !important; }
-/* Tarjetas y gráficos sobre burbujas de cerveza */
-.card, .tile, .ch, .cre, details.notes, .blk > .blk-t, .foot { background: linear-gradient(rgba(255,243,212,.74), rgba(255,236,196,.8)), url(img/b_fondo.webp) center / cover !important; border-color: rgba(224,138,0,.35) !important; }
-.aud > div, .gc, .card .seg, .exec .find { background: rgba(255,250,236,.6) !important; }
-.card .tbl-wrap.scroll th { background: #fbe9c2 !important; }
-.tip { background: #fff7e6; }
-@media (max-width: 760px) {
-  .cover-t { padding: 12px 14px 54px !important; gap: 6px 10px; }
-  .cover-t b { font-size: 22px !important; } .cover-t em { font-size: 19px !important; }
-  .cover-t span:not(.cover-chips) { font-size: 12px !important; }
-  .cover-t .cover-chips { display: none !important; }
-  .cover-um { bottom: 14px !important; right: auto !important; left: 14px !important; }
-  .cover-um img { height: 22px !important; }
-}
-/* Una sola campaña: métricas en tres columnas, sin espacio vacío al centro */
-.blk .ch-tiles[style*="--n:1"] .kv { grid-template-columns: repeat(3, minmax(0, 1fr) auto); column-gap: 18px; row-gap: 8px; }
-.blk .ch-tiles[style*="--n:1"] .kv b { padding-right: 18px; border-right: 1px solid rgba(224,138,0,.3); }
-.blk .ch-tiles[style*="--n:1"] .kv b:nth-of-type(3n) { border-right: 0; padding-right: 0; }
-@media (max-width: 900px) { .blk .ch-tiles[style*="--n:1"] .kv { grid-template-columns: repeat(2, minmax(0, 1fr) auto); } .blk .ch-tiles[style*="--n:1"] .kv b:nth-of-type(3n) { border-right: 1px solid rgba(224,138,0,.3); padding-right: 18px; } .blk .ch-tiles[style*="--n:1"] .kv b:nth-of-type(2n) { border-right: 0; padding-right: 0; } }
-@media (max-width: 520px) { .blk .ch-tiles[style*="--n:1"] .kv { grid-template-columns: 1fr auto; } .blk .ch-tiles[style*="--n:1"] .kv b { border-right: 0 !important; padding-right: 0 !important; } }
-</style>
 <!-- Textos justificados y sin guiones -->
-<style>*{-webkit-hyphens:none!important;-ms-hyphens:none!important;hyphens:none!important}.jx{text-align:justify!important}
-/* Inicio de cada texto en mayúscula */
-p::first-letter,li::first-letter,td::first-letter,dd::first-letter,figcaption::first-letter,h1::first-letter,h2::first-letter,h3::first-letter,h4::first-letter,h5::first-letter,button::first-letter,label::first-letter,div::first-letter,span::first-letter,a::first-letter,b::first-letter,small::first-letter,em::first-letter{text-transform:uppercase}</style>
+
 </body>
 </html>
