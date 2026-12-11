@@ -697,7 +697,7 @@ body::before { background: linear-gradient(90deg, rgba(36,19,10,.55), rgba(36,19
   </aside>
 </div>
 
-<script src="datos.js?v=29"></script>
+<script src="datos.js?v=30"></script>
 <script>
 (() => {
   const D = window.TA_DATA, R = D.diario, CA = D.campanas;
@@ -807,7 +807,7 @@ body::before { background: linear-gradient(90deg, rgba(36,19,10,.55), rgba(36,19
       <nav class="camp-nav" aria-label="Secciones de ${e.nombre}"><a href="#${e.id}-met">Métricas por campaña</a><a href="#${e.id}-cre">Creativos</a><a href="#${e.id}-ent">Entrega diaria</a><a href="#${e.id}-gra">Gráficos</a><a href="#${e.id}-aud">Audiencia</a><a href="#${e.id}-det">Detalle diario</a></nav>`; };
 
   const chTile = (c) => { const t = TC(c), cc = GC[c.grupo];
-    const rows = [['Alcance promedio', F.int(c.alcance)], ['Frecuencia promedio', F.d2(c.frecuencia)], ['Impresiones', F.int(t.imp)], ['Inversión', F.usd(t.costo)], ['CPM', F.usd(c.cpm)], ['Interacciones', F.int(t.inter)], ['Tasa de interacción', F.pct2(t.inter / t.imp)], ['Reacciones', F.int(t.reac)], ['Comentarios', F.int(t.com)], ['Clics', F.int(t.clics)], ['Reproducciones de video', F.int(t.repro)], ['Días con pauta', F.int(t.dias)]];
+    const rows = [['Alcance promedio', F.int(c.alcance)], ['Frecuencia promedio', F.d2(c.frecuencia)], ['Impresiones', F.int(t.imp)], ['Inversión', F.usd(t.costo)], ['CPM', F.usd(c.cpm)], ['Interacciones', F.int(t.inter)], ['Tasa de interacción', F.pct2(t.inter / t.imp)], ...[['Reacciones', t.reac], ['Comentarios', t.com], ['Clics', t.clics], ['Reproducciones de video', t.repro]].filter(([, v]) => v >= 100).map(([a, v]) => [a, F.int(v)]), ['Días con pauta', F.int(t.dias)]];
     return `<div class="ch" style="--cc:${c.col}"><h4>${esc(c.nombre)}<small>${rg(c.desde, c.hasta)} · objetivo ${c.objetivo.toLowerCase()}</small></h4><div class="kv">${rows.map(([a, b]) => `<span>${a}</span><b class="num">${b}</b>`).join('')}</div></div>`; };
 
   const build = (e) => { const p = e.id, g = p === 'global', cs = campsOf(p), root = document.getElementById('blk-' + p), multi = cs.length > 1;
@@ -874,7 +874,7 @@ body::before { background: linear-gradient(90deg, rgba(36,19,10,.55), rgba(36,19
     if (st.creFor !== v) { st.creAll = false; st.creFor = v; }
     const top = st.creAll ? pool : pool.slice(0, 10), box = st.q('cres');
     st.q('cre-sub').textContent = 'Anuncios de Meta ordenados por impresiones.';
-    box.innerHTML = top.map((r, i) => { const c = CB[r.campana], nt = NET(r.anuncio); return `<article class="cre"><div class="thumb mt"><div class="ph big">${esc(c.nombre)}</div>${r.img ? `<span class="bgi" style="background-image:url('${r.img}')"></span><img class="fg" src="${r.img}" alt="Creativo ${esc(r.anuncio)}" loading="lazy" onerror="this.previousElementSibling&&this.previousElementSibling.remove();this.remove()">` : ''}<span class="rank">#${i + 1}</span><span class="net" style="--n:${nt[1]}">${nt[0]}</span></div><div class="cre-body"><div class="cre-name">${esc(r.anuncio)}${/LATA_/.test(r.anuncio) && /^Recap/.test(c.nombre) ? '' : `<span class="cre-camp">${esc(c.nombre)}</span>`}</div><div><span>Impresiones</span><b class="num">${F.M(r.impresiones)}</b></div><div><span>Interacciones</span><b class="num">${F.int(r.interacciones)}</b></div>${r.comentarios >= 50 ? `<div><span>Comentarios</span><b class="num">${F.int(r.comentarios)}</b></div>` : ''}<div><span>Fechas</span><b>${rg(r.desde, r.hasta)}</b></div></div></article>`; }).join('');
+    box.innerHTML = top.map((r, i) => { const c = CB[r.campana], nt = NET(r.anuncio); return `<article class="cre"><div class="thumb mt"><div class="ph big">${esc(c.nombre)}</div>${r.img ? `<span class="bgi" style="background-image:url('${r.img}')"></span><img class="fg" src="${r.img}" alt="Creativo ${esc(r.anuncio)}" loading="lazy" onerror="this.previousElementSibling&&this.previousElementSibling.remove();this.remove()">` : ''}<span class="rank">#${i + 1}</span><span class="net" style="--n:${nt[1]}">${nt[0]}</span></div><div class="cre-body"><div class="cre-name">${esc(r.anuncio)}${/LATA_/.test(r.anuncio) && /^Recap/.test(c.nombre) ? '' : `<span class="cre-camp">${esc(c.nombre)}</span>`}</div><div><span>Impresiones</span><b class="num">${F.M(r.impresiones)}</b></div><div><span>Interacciones</span><b class="num">${F.int(r.interacciones)}</b></div>${r.comentarios >= 100 ? `<div><span>Comentarios</span><b class="num">${F.int(r.comentarios)}</b></div>` : ''}<div><span>Fechas</span><b>${rg(r.desde, r.hasta)}</b></div></div></article>`; }).join('');
     fitCres(box); box.classList.toggle('solo', box.children.length === 1);
     const mo = st.q('cre-more'); mo.innerHTML = pool.length > 10 ? `${st.creAll ? `Se muestran los ${pool.length} creativos.` : `Se muestran los 10 principales de ${pool.length}.`} <button type="button" class="cre-tog">${st.creAll ? 'Ver menos' : `Ver todos (${pool.length - 10} más)`}</button>` : '';
     const tg = mo.querySelector('.cre-tog'); if (tg) tg.onclick = () => { st.creAll = !st.creAll; drawCre(st); if (!st.creAll) st.q('cres').scrollIntoView({ block: 'nearest' }); }; };
