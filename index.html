@@ -510,7 +510,23 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 .exec-side span { color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.5); }
 .exec .find { background: rgba(255,255,255,.92); box-shadow: none; border: 1px solid #f0e2c6; border-left: 5px solid var(--c); }
 /* Alcance por campaña */
-.cmp1 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 28px; margin-top: 14px; }
+.cmp1 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 28px; margin-top: 14px; }
+.cg-col { display: grid; gap: 14px; align-content: start; }
+.cg { background: rgba(255,250,236,.62); border-radius: 14px; padding: 12px 14px; border-left: 4px solid var(--c); }
+.cg-h { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.cg-h i { font-style: normal; width: 22px; height: 22px; border-radius: 6px; background: var(--c); color: #fff; font-weight: 800; font-size: 12px; display: grid; place-items: center; flex: none; }
+.cg-h > b { font-size: 14px; font-weight: 800; }
+.cg-h span { margin-left: auto; font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+.cg-h span b { color: var(--ink); font-size: 13px; }
+.cg-r { display: grid; grid-template-columns: minmax(0, 190px) minmax(0, 1fr) 78px; gap: 10px; align-items: center; padding: 5px 0; font-size: 12.5px; }
+.cg-r + .cg-r { border-top: 1px dashed rgba(120,80,20,.18); }
+.cg-r > span b { display: block; font-weight: 700; line-height: 1.2; }
+.cg-r > span small { display: block; font-size: 11px; color: var(--muted); }
+.cg-r div { height: 12px; border-radius: 999px; background: color-mix(in srgb, var(--c) 16%, transparent); }
+.cg-r div i { display: block; height: 100%; border-radius: inherit; background: var(--c); }
+.cg-r > b { text-align: right; font-weight: 800; }
+@media (max-width: 1180px) { .cmp1 { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .cg-r { grid-template-columns: minmax(0, 1fr) 74px; row-gap: 4px; } .cg-r > span { grid-column: 1 / -1; } .cg-h span { font-size: 10.5px; } }
 .cmp1 .hb { grid-template-columns: minmax(0, 230px) minmax(0, 1fr) 84px; font-size: 12.5px; }
 .cmp1 .hb > span { text-align: left; }
 .cmp1 .hb > span b { display: block; font-weight: 700; line-height: 1.25; }
@@ -619,7 +635,7 @@ p::first-letter,li::first-letter,td::first-letter,dd::first-letter,figcaption::f
   <header class="camp-h" id="global" style="--c:var(--green-l)"></header>
     <section class="tiles t3" id="tiles" aria-label="Alcance e interacción"></section>
   <section class="exec" id="hallazgos" style="margin-top:var(--gap)"><img class="exec-logo" src="img/logo_tona.png" alt="Toña"><span class="exec-k">Hallazgos estratégicos · Activaciones 2026</span><h3>Aprendizajes para las activaciones de 2027</h3><div class="exec-side" id="exec-side"></div><div class="finds" id="finds"></div></section>
-  <section class="card" id="global-cmp"><div class="blk-t" style="--c:var(--green-l)">Alcance promedio por campaña <small>En orden de fecha; el color indica la activación</small></div><div class="cmp1" id="cmp"></div></section>
+  <section class="card" id="global-cmp"><div class="blk-t" style="--c:var(--green-l)">Alcance promedio por campaña <small>Agrupado por activación; todas las barras usan la misma escala</small></div><div class="cmp1" id="cmp"></div></section>
   <div class="blk" id="blk-global"></div>
 
   <header class="camp-h" id="boost"></header>
@@ -673,7 +689,7 @@ p::first-letter,li::first-letter,td::first-letter,dd::first-letter,figcaption::f
   </aside>
 </div>
 
-<script src="datos.js?v=15"></script>
+<script src="datos.js?v=16"></script>
 <script>
 (() => {
   const D = window.TA_DATA, R = D.diario, CA = D.campanas;
@@ -757,7 +773,12 @@ p::first-letter,li::first-letter,td::first-letter,dd::first-letter,figcaption::f
   // Alcance por campaña
   {
     const mx = Math.max(...CA.map((c) => c.alcance));
-    document.getElementById('cmp').innerHTML = CA.map((c) => { const e = ET.find((x) => x.id === c.grupo); return `<div class="hb" style="--c:${e.c}"><span><b>${esc(c.nombre)}</b><small>${rg(c.desde, c.hasta)}</small></span><div><i style="width:${c.alcance / mx * 100}%"></i></div><b class="num">${F.int(c.alcance)}</b></div>`; }).join('');
+    const corto = (c, e) => { let n = c.nombre.replace(e.nombre + ' · ', ''); if (n === e.nombre) n = 'Campaña única'; return n.replace(/^Recap concierto /, 'Recap ').replace(/^Concierto /, ''); };
+    const grp = (e) => { const cs = CA.filter((c) => c.grupo === e.id); const pr = cs.reduce((a, c) => a + c.alcance, 0) / cs.length;
+      return `<div class="cg" style="--c:${e.c}"><div class="cg-h"><i>${e.n}</i><b>${esc(e.nombre)}</b><span>${cs.length > 1 ? 'Promedio <b class="num">' + F.int(pr) + '</b>' : cs.length + ' campaña'}</span></div>` +
+        cs.map((c) => `<div class="cg-r"><span><b>${esc(corto(c, e))}</b><small>${rg(c.desde, c.hasta)}</small></span><div><i style="width:${c.alcance / mx * 100}%"></i></div><b class="num">${F.int(c.alcance)}</b></div>`).join('') + '</div>'; };
+    const AE = ET.filter((e) => e.id !== 'global');
+    document.getElementById('cmp').innerHTML = `<div class="cg-col">${AE.slice(0, 3).map(grp).join('')}</div><div class="cg-col">${AE.slice(3).map(grp).join('')}</div>`;
   }
 
   const metLbl = { alcance: 'Alcance', impresiones: 'Impresiones', interacciones: 'Interacciones', costo: 'Inversión' };
