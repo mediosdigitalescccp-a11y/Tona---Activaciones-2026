@@ -697,7 +697,7 @@ body::before { background: linear-gradient(90deg, rgba(36,19,10,.55), rgba(36,19
   </aside>
 </div>
 
-<script src="datos.js?v=28"></script>
+<script src="datos.js?v=29"></script>
 <script>
 (() => {
   const D = window.TA_DATA, R = D.diario, CA = D.campanas;
@@ -874,7 +874,7 @@ body::before { background: linear-gradient(90deg, rgba(36,19,10,.55), rgba(36,19
     if (st.creFor !== v) { st.creAll = false; st.creFor = v; }
     const top = st.creAll ? pool : pool.slice(0, 10), box = st.q('cres');
     st.q('cre-sub').textContent = 'Anuncios de Meta ordenados por impresiones.';
-    box.innerHTML = top.map((r, i) => { const c = CB[r.campana], nt = NET(r.anuncio); return `<article class="cre"><div class="thumb mt"><div class="ph big">${esc(c.nombre)}</div>${r.img ? `<span class="bgi" style="background-image:url('${r.img}')"></span><img class="fg" src="${r.img}" alt="Creativo ${esc(r.anuncio)}" loading="lazy" onerror="this.previousElementSibling&&this.previousElementSibling.remove();this.remove()">` : ''}<span class="rank">#${i + 1}</span><span class="net" style="--n:${nt[1]}">${nt[0]}</span></div><div class="cre-body"><div class="cre-name">${esc(r.anuncio)}<span class="cre-camp">${esc(c.nombre)}</span></div><div><span>Impresiones</span><b class="num">${F.M(r.impresiones)}</b></div><div><span>Interacciones</span><b class="num">${F.int(r.interacciones)}</b></div>${r.comentarios >= 50 ? `<div><span>Comentarios</span><b class="num">${F.int(r.comentarios)}</b></div>` : ''}<div><span>Fechas</span><b>${rg(r.desde, r.hasta)}</b></div></div></article>`; }).join('');
+    box.innerHTML = top.map((r, i) => { const c = CB[r.campana], nt = NET(r.anuncio); return `<article class="cre"><div class="thumb mt"><div class="ph big">${esc(c.nombre)}</div>${r.img ? `<span class="bgi" style="background-image:url('${r.img}')"></span><img class="fg" src="${r.img}" alt="Creativo ${esc(r.anuncio)}" loading="lazy" onerror="this.previousElementSibling&&this.previousElementSibling.remove();this.remove()">` : ''}<span class="rank">#${i + 1}</span><span class="net" style="--n:${nt[1]}">${nt[0]}</span></div><div class="cre-body"><div class="cre-name">${esc(r.anuncio)}${/LATA_/.test(r.anuncio) && /^Recap/.test(c.nombre) ? '' : `<span class="cre-camp">${esc(c.nombre)}</span>`}</div><div><span>Impresiones</span><b class="num">${F.M(r.impresiones)}</b></div><div><span>Interacciones</span><b class="num">${F.int(r.interacciones)}</b></div>${r.comentarios >= 50 ? `<div><span>Comentarios</span><b class="num">${F.int(r.comentarios)}</b></div>` : ''}<div><span>Fechas</span><b>${rg(r.desde, r.hasta)}</b></div></div></article>`; }).join('');
     fitCres(box); box.classList.toggle('solo', box.children.length === 1);
     const mo = st.q('cre-more'); mo.innerHTML = pool.length > 10 ? `${st.creAll ? `Se muestran los ${pool.length} creativos.` : `Se muestran los 10 principales de ${pool.length}.`} <button type="button" class="cre-tog">${st.creAll ? 'Ver menos' : `Ver todos (${pool.length - 10} más)`}</button>` : '';
     const tg = mo.querySelector('.cre-tog'); if (tg) tg.onclick = () => { st.creAll = !st.creAll; drawCre(st); if (!st.creAll) st.q('cres').scrollIntoView({ block: 'nearest' }); }; };
