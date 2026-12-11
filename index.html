@@ -454,7 +454,7 @@ details.notes summary { color: #fff; }
 /* Tema Activaciones 2026: cerveza dorada, espuma, luces ámbar y madera */
 :root { --e1: #0b7a3a; --e2: #c8202f; --e3: #e39a00; --e4: #13808f; --e5: #e0621f; --green: #c4700a; --green-d: #8a3d05; --gold: #f2b705; --amber: #e08a00; --amber-d: #8a3d05; --brown: #24130a; --ink: #2b1a0e; }
 body { color: var(--ink); background: transparent; }
-body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(255,248,228,.55) 0%, rgba(250,214,110,.62) 30%, rgba(246,196,70,.66) 100%), url(img/b_fondo.webp) center top / cover no-repeat; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(255,250,235,.25) 0%, rgba(255,214,90,.32) 40%, rgba(255,205,70,.38) 100%), url(img/b_fondo.webp?v=2) center top / cover no-repeat; }
 
 .nav { background: linear-gradient(90deg, #1d0f06, #3a1d08); border-bottom: 3px solid var(--amber); }
 .nav a.on { background: var(--gold); color: var(--brown); }
@@ -565,7 +565,7 @@ details.notes summary { color: var(--amber-d); }
 .back figcaption { display: none !important; }
 .card, .tile, .ch { --muted: #5c4632 !important; }
 /* Tarjetas y gráficos sobre burbujas de cerveza */
-.card, .tile, .ch, .cre, details.notes, .blk > .blk-t, .foot { background: linear-gradient(rgba(255,243,212,.74), rgba(255,236,196,.8)), url(img/b_fondo.webp) center / cover !important; border-color: rgba(224,138,0,.35) !important; }
+.card, .tile, .ch, .cre, details.notes, .blk > .blk-t, .foot { background: linear-gradient(rgba(255,243,212,.74), rgba(255,236,196,.8)), url(img/b_fondo.webp?v=2) center / cover !important; border-color: rgba(224,138,0,.35) !important; }
 .aud > div, .gc, .card .seg, .exec .find { background: rgba(255,250,236,.6) !important; }
 .card .tbl-wrap.scroll th { background: #fbe9c2 !important; }
 .tip { background: #fff7e6; }
@@ -673,7 +673,7 @@ p::first-letter,li::first-letter,td::first-letter,dd::first-letter,figcaption::f
   </aside>
 </div>
 
-<script src="datos.js?v=14"></script>
+<script src="datos.js?v=15"></script>
 <script>
 (() => {
   const D = window.TA_DATA, R = D.diario, CA = D.campanas;
