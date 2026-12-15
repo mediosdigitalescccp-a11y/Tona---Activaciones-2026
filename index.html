@@ -675,6 +675,29 @@ body::before { background: linear-gradient(90deg, rgba(36,19,10,.55), rgba(36,19
 @media (max-width: 900px) { .t26-tiles { grid-template-columns: 1fr; } .t26-cs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .t26-crs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .t26-pl .kv { grid-template-columns: 1fr auto; } }
 @media (max-width: 520px) { .t26-cs { grid-template-columns: 1fr; } .t26-g b { font-size: 17px; } }
 </style>
+<style id="tema-marca">
+/* Colores de marca Toña: verde, rojo, dorado y crema */
+:root { --tv: #0a5c33; --tv-d: #05321c; --tv-dd: #03220f; --tr: #c8102e; --tr-d: #8e0a1f; --to: #f2b40f; --tc: #fffaf0;
+  --green: #0b7a3a; --green-d: #05321c; --green-l: #f2b40f; --red: #c8102e; --gold: #f2b40f; --cream: #fffaf0;
+  --rombos: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 4 52 28 28 52 4 28Z' fill='none' stroke='%23f2b40f' stroke-opacity='.10' stroke-width='1.2'/%3E%3Ccircle cx='28' cy='28' r='2.2' fill='%23f2b40f' fill-opacity='.12'/%3E%3C/svg%3E"); }
+html { background: var(--tv-dd) !important; }
+body { background: transparent !important; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--rombos), radial-gradient(1100px 650px at 85% 0%, rgba(242,180,15,.16), transparent 65%), radial-gradient(900px 600px at 0% 100%, rgba(200,16,46,.20), transparent 60%), linear-gradient(160deg, var(--tv) 0%, var(--tv-d) 55%, var(--tv-dd) 100%) !important; }
+.nav { background: rgba(3,34,15,.97) !important; border-bottom: 3px solid var(--to) !important; }
+.hero, .camp-h, .side { background: linear-gradient(135deg, rgba(5,50,28,.97) 0%, rgba(3,34,15,.95) 60%, rgba(110,8,24,.92) 100%), var(--rombos) !important; background-blend-mode: normal; box-shadow: 0 14px 30px rgba(0,0,0,.28) !important; border: 1px solid rgba(242,180,15,.22) !important; }
+.side { background: linear-gradient(180deg, rgba(5,50,28,.97), rgba(3,34,15,.97)) !important; }
+.card, .tile, .ch, .cre, details.notes, .blk > .blk-t, .foot { background: var(--tc) !important; border-color: rgba(242,180,15,.45) !important; }
+.exec, .exec[style] { background: linear-gradient(180deg, #fffdf6, #fff6e0) !important; border-top: 5px solid var(--tr) !important; box-shadow: 0 12px 28px rgba(0,0,0,.22) !important; }
+.t26-tl.meta { background: linear-gradient(135deg, #1a4fa8, #0d2f6e) !important; }
+.t26-tl.google { background: linear-gradient(135deg, var(--tr), var(--tr-d)) !important; }
+.t26-tot { background: linear-gradient(135deg, var(--tv) 0%, var(--tv-d) 100%), var(--rombos) !important; border: 1px solid rgba(242,180,15,.4); }
+.sec { color: #fff !important; }
+.sec-line { background: linear-gradient(90deg, var(--to), rgba(242,180,15,0)) !important; }
+.cover { background: linear-gradient(90deg, var(--tv-d) 0%, var(--tv) 60%, var(--tr-d) 100%) !important; }
+.cover-t { border-top-color: var(--to) !important; }
+.cover-t span:not(.cover-chips) { color: #fff3d6 !important; }
+</style>
 </head>
 <body>
 <nav class="nav" aria-label="Secciones">
@@ -767,7 +790,7 @@ body::before { background: linear-gradient(90deg, rgba(36,19,10,.55), rgba(36,19
   </aside>
 </div>
 
-<script src="datos.js?v=34"></script>
+<script src="datos.js?v=35"></script>
 <script src="datos26.js?v=1"></script>
 <script>
 (() => {
