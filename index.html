@@ -730,7 +730,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
   <div id="t26"></div>
   <header class="camp-h" id="global" style="--c:var(--green-l)"></header>
     <section class="tiles t3" id="tiles" aria-label="Alcance e interacción"></section>
-  <section class="exec" id="hallazgos" style="margin-top:var(--gap)"><img class="exec-logo" src="img/logo_tona.png" alt="Toña"><span class="exec-k">Hallazgos estratégicos · Activaciones 2026</span><h3>Aprendizajes para las activaciones de 2027</h3><div class="finds" id="finds"></div></section>
+  <section class="exec" id="hallazgos" style="margin-top:var(--gap)"><img class="exec-logo" src="img/logo_tona.png" alt="Toña"><span class="exec-k">Hallazgos estratégicos · Toña 2026</span><h3>Lectura analítica de la pauta y aprendizajes para 2027</h3><div class="finds" id="finds"></div></section>
   <section class="card" id="global-cmp" style="margin-top:var(--gap)"><div class="blk-t" style="--c:var(--green-l)">Alcance promedio por campaña <small>Agrupado por activación; todas las barras usan la misma escala</small></div><div class="cmp1" id="cmp"></div></section>
   <div class="blk" id="blk-global"></div>
 
@@ -792,6 +792,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 
 <script src="datos.js?v=35"></script>
 <script src="datos26.js?v=1"></script>
+<script src="hallazgos.js?v=1"></script>
 <script>
 (() => {
   const D = window.TA_DATA, R = D.diario, CA = D.campanas;
@@ -874,7 +875,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
       ['Instagram y Facebook', 'var(--e4)', `Instagram generó el <b>${F.pct(PL.IG.e / (PL.IG.e + PL.FB.e))}</b> de las interacciones con el ${F.pct(PL.IG.i / (PL.IG.i + PL.FB.i))} de las impresiones; su tasa de interacción es <b>${F.pct1(PL.IG.e / PL.IG.i)}</b>, frente a ${F.pct1(PL.FB.e / PL.FB.i)} en Facebook.`, 'Usar Instagram para la conversación y los videos, y Facebook para ampliar el alcance de cada activación.'],
       ['Momentos de consumo', 'var(--e1)', `De jueves a sábado se concentra el <b>${F.pct(WK.f)}</b> de las interacciones de todo el año. Son los días previos y de consumo del fin de semana, cuando la audiencia está más dispuesta a hablar de cerveza.`, 'Programar los picos de inversión de jueves a sábado y acompañar fiestas, conciertos y eventos con piezas de consumo.'],
     ];
-    document.getElementById('finds').innerHTML = cards.map(([k, c, t, o]) => `<div class="find" style="--c:${c}"><small>${k}</small><p class="find-t">${t}</p><p class="find-a"><b>Oportunidad:</b> ${o}</p></div>`).join('');
+    document.getElementById('finds').innerHTML = ((window.HALLAZGOS && window.HALLAZGOS()) || cards).map(([k, c, t, o]) => `<div class="find" style="--c:${c}"><small>${k}</small><p class="find-t">${t}</p><p class="find-a"><b>Oportunidad:</b> ${o}</p></div>`).join('');
   }
 
   // Alcance por campaña
