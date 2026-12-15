@@ -618,13 +618,71 @@ body::before { background: linear-gradient(90deg, rgba(36,19,10,.55), rgba(36,19
 .exec, .exec[style] { padding-left: 3.5% !important; padding-right: 3.5% !important; }
 .exec-side { display: none !important; }
 </style>
+<style id="t26-css">
+.t26-tiles { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 240px; gap: var(--gap); margin-top: var(--gap); }
+.t26-tl, .t26-tot { border-radius: var(--radius); padding: 16px 18px; color: #fff; box-shadow: 0 10px 24px rgba(60,28,6,.22); min-width: 0; }
+.t26-tl.meta { background: linear-gradient(135deg, rgba(18,60,140,.94), rgba(10,35,90,.96)), url(img/b_chorro.webp) center / cover; }
+.t26-tl.google { background: linear-gradient(135deg, rgba(150,24,24,.93), rgba(90,12,12,.96)), url(img/b_chorro.webp) center / cover; }
+.t26-tot { background: linear-gradient(rgba(36,19,10,.55), rgba(36,19,10,.75)), url(img/b_chorro.webp) center / cover; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+.t26-tot small { font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #ffd75e; }
+.t26-tot b { font-size: 24px; font-weight: 900; margin-top: 8px; line-height: 1.1; }
+.t26-tot span { font-size: 11.5px; color: rgba(255,255,255,.85); }
+.t26-plh { display: flex; align-items: center; gap: 8px; }
+.t26-plh svg { width: 26px; height: 20px; flex: none; }
+.t26-plh b { font-size: 16px; font-weight: 900; }
+.t26-plh small { font-size: 11.5px; opacity: .8; margin-left: 2px; }
+.t26-g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.t26-g div { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); border-radius: 12px; padding: 10px 12px; min-width: 0; }
+.t26-g small { display: block; font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.78); line-height: 1.25; }
+.t26-g b { display: block; font-size: clamp(16px, 1.45vw, 21px); font-weight: 900; margin-top: 4px; }
+.t26-g span { display: block; font-size: 11px; color: rgba(255,255,255,.82); margin-top: 2px; }
+.t26-cs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.t26-c { display: flex; flex-direction: column; text-decoration: none; color: inherit; background: rgba(255,255,255,.7); border: 1px solid rgba(224,138,0,.28); border-top: 5px solid var(--c); border-radius: 14px; padding: 12px; min-width: 0; transition: transform .15s, box-shadow .15s; }
+.t26-c:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(120,70,10,.16); }
+.t26-ch b { display: block; font-size: 14px; font-weight: 800; color: var(--c); }
+.t26-ch small { font-size: 11px; color: var(--muted); font-weight: 600; }
+.t26-cm { display: grid; gap: 8px; margin-top: 10px; flex: 1; }
+.t26-mini { background: #fff; border-radius: 10px; padding: 8px 10px; display: grid; }
+.t26-mini span { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; }
+.t26-mini span svg { width: 18px; height: 13px; }
+.t26-mini.meta span { color: #1877f2; } .t26-mini.google span { color: #d0201b; } .t26-mini.off span { color: var(--muted); }
+.t26-mini b { font-size: 18px; font-weight: 900; margin-top: 2px; }
+.t26-mini small { font-size: 10.5px; color: var(--muted); }
+.t26-mini em { font-style: normal; font-size: 11px; font-weight: 700; margin-top: 3px; }
+.t26-mini.off { align-content: center; background: rgba(255,255,255,.45); }
+.t26-chart { position: relative; }
+.t26-chart svg { display: block; max-width: 100%; height: auto; }
+.t26-crs .cre-body { grid-template-columns: minmax(0, 1fr); }
+.t26-crs .cre-name { overflow-wrap: anywhere; white-space: normal; }
+.t26-chart svg text { font-family: Montserrat, sans-serif; }
+.t26-pls { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-top: 12px; }
+.t26-pl { background: rgba(255,255,255,.72); border-radius: 14px; padding: 14px 16px; border-top: 4px solid; }
+.t26-pl.meta { border-color: #1877f2; } .t26-pl.google { border-color: #d0201b; }
+.t26-pl.meta .t26-plh { color: #1877f2; } .t26-pl.google .t26-plh { color: #d0201b; }
+.t26-pl .t26-plh small { color: var(--muted); opacity: 1; }
+.t26-pl .kv { grid-template-columns: repeat(2, minmax(0, 1fr) auto); column-gap: 18px; }
+.t26-mm { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 12px; }
+.t26-mm div { background: rgba(255,255,255,.6); border-radius: 12px; padding: 10px 12px; border-left: 4px solid #c8202f; }
+.t26-mm small { display: block; font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.t26-mm b { display: block; font-size: 17px; font-weight: 900; margin-top: 2px; }
+.t26-mm span { font-size: 11px; color: var(--muted); }
+.t26-crs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.t26-crs .thumb .ph { color: #fff; background: linear-gradient(145deg, #c97a0a, #6e3004); z-index: 0; }
+.t26-crs .thumb img { z-index: 1; }
+.t26-crs .thumb .rank, .t26-crs .thumb .net { z-index: 2; }
+#t26 .camp-h:first-child { margin-top: 28px; }
+@media (max-width: 1280px) { .t26-tiles { grid-template-columns: 1fr 1fr; } .t26-tot { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 6px 10px; } .t26-tot small { flex-basis: 100%; } .t26-cs { grid-template-columns: repeat(3, minmax(0, 1fr)); } .t26-crs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .t26-tiles { grid-template-columns: 1fr; } .t26-cs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .t26-crs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .t26-pl .kv { grid-template-columns: 1fr auto; } }
+@media (max-width: 520px) { .t26-cs { grid-template-columns: 1fr; } .t26-g b { font-size: 17px; } }
+</style>
 </head>
 <body>
 <nav class="nav" aria-label="Secciones">
   <div class="wrap">
     <span class="nav-brand">TOÑA · <b>ACTIVACIONES 2026</b></span>
     <a href="#hero" data-t="hero">Resumen</a>
-    <a href="#global" data-t="global">Global</a>
+    <a href="#t26-h" data-t="t26-h">Toña 2026</a>
+    <a href="#global" data-t="global">Activaciones</a>
     <a href="#boost" data-t="boost">Boost de contenido</a>
     <a href="#astro" data-t="astro">Astro Awards</a>
     <a href="#cerveza" data-t="cerveza">Día de la Cerveza</a>
@@ -646,6 +704,7 @@ body::before { background: linear-gradient(90deg, rgba(36,19,10,.55), rgba(36,19
     <div class="hero-side" id="stages"></div>
   </header>
 
+  <div id="t26"></div>
   <header class="camp-h" id="global" style="--c:var(--green-l)"></header>
     <section class="tiles t3" id="tiles" aria-label="Alcance e interacción"></section>
   <section class="exec" id="hallazgos" style="margin-top:var(--gap)"><img class="exec-logo" src="img/logo_tona.png" alt="Toña"><span class="exec-k">Hallazgos estratégicos · Activaciones 2026</span><h3>Aprendizajes para las activaciones de 2027</h3><div class="finds" id="finds"></div></section>
@@ -685,7 +744,12 @@ body::before { background: linear-gradient(90deg, rgba(36,19,10,.55), rgba(36,19
     <nav class="side-list" id="side-list"><span class="side-fill" id="side-fill" aria-hidden="true"></span>
       <a class="side-a" href="#resumen" data-t="resumen"><span class="side-dot" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/></svg><span>Portada</span></a>
       <a class="side-a" href="#hero" data-t="hero"><span class="side-dot" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><span>Resumen general</span></a>
-      <a class="side-a" href="#global" data-t="global"><span class="side-dot" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Global · todas las activaciones</span></a>
+      <a class="side-a" href="#t26-h" data-t="t26-h"><span class="side-dot" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>Toña 2026 · Meta y Google</span></a>
+      <a class="side-a" href="#c-lata" data-t="c-lata"><span class="side-dot" aria-hidden="true"></span><i class="side-num" style="--c:#c8202f">L</i><span>Destapa la Lata</span></a>
+      <a class="side-a" href="#c-mundial" data-t="c-mundial"><span class="side-dot" aria-hidden="true"></span><i class="side-num" style="--c:#13808f">M</i><span>Mundial</span></a>
+      <a class="side-a" href="#c-hipica" data-t="c-hipica"><span class="side-dot" aria-hidden="true"></span><i class="side-num" style="--c:#7a4fb8">H</i><span>Hípica</span></a>
+      <a class="side-a" href="#c-celebremos" data-t="c-celebremos"><span class="side-dot" aria-hidden="true"></span><i class="side-num" style="--c:#0b7a3a">C</i><span>Celebremos Nicaragua</span></a>
+      <a class="side-a" href="#global" data-t="global"><span class="side-dot" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Activaciones · global</span></a>
       <a class="side-a" href="#hallazgos" data-t="hallazgos"><span class="side-dot" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span>Resumen ejecutivo</span></a>
       <a class="side-a" href="#global-cmp" data-t="global-cmp"><span class="side-dot" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span>Comparativo por campaña</span></a>
       <a class="side-a" href="#boost" data-t="boost"><span class="side-dot" aria-hidden="true"></span><i class="side-num" style="--c:var(--e1)">1</i><span>Boost de contenido</span></a>
@@ -703,7 +767,8 @@ body::before { background: linear-gradient(90deg, rgba(36,19,10,.55), rgba(36,19
   </aside>
 </div>
 
-<script src="datos.js?v=32"></script>
+<script src="datos.js?v=33"></script>
+<script src="datos26.js?v=1"></script>
 <script>
 (() => {
   const D = window.TA_DATA, R = D.diario, CA = D.campanas;
@@ -931,5 +996,6 @@ body::before { background: linear-gradient(90deg, rgba(36,19,10,.55), rgba(36,19
 
 <!-- Textos justificados y sin guiones -->
 
+<script src="t26.js?v=2"></script>
 </body>
 </html>
