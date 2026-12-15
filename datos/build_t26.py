@@ -97,8 +97,13 @@ for d in TN['diario']:
     add_day('celebremos', can, d['fecha'], d['impresiones'], d.get('interacciones', 0), d.get('views', 0) or d.get('reproducciones', 0), d.get('clics', 0), d['costo'])
 rs = TN['resumen']
 C['celebremos'] = dict(meta=dict(alc=rs['meta']['global'][0], frec=rs['meta']['global'][1], cpm=rs['meta']['global'][2], alc_tipo='total'),
-                       google=dict(alc=rs['youtube']['global'][0], frec=rs['youtube']['global'][1], cpm=rs['youtube']['global'][2], alc_tipo='total',
-                                   nota='YouTube; Display suma %s usuarios únicos' % int(rs.get('display', {}).get('colecciona', [0])[0])))
+                       google=None)
+# YouTube: promedio de las etapas (cada etapa reporta sus usuarios únicos). Display tuvo una sola etapa.
+_yt = [v for k, v in rs['youtube'].items() if k != 'global']
+_dp = [v for k, v in rs.get('display', {}).items() if k != 'global']
+C['celebremos']['google'] = dict(alc=sum(x[0] for x in _yt) / len(_yt), frec=sum(x[1] for x in _yt) / len(_yt), cpm=sum(x[2] for x in _yt) / len(_yt),
+                                 alc_tipo='etapa', n=len(_yt), nota='YouTube y Display',
+                                 disp_alc=_dp[0][0] if _dp else None, disp_frec=_dp[0][1] if _dp else None)
 for et, arr in TN['creativos']['meta'].items():
     for c in arr: cre.append(dict(camp='celebremos', canal='Meta', nombre=c['anuncio'], img='', imp=c['impresiones'], desde=c['desde'], hasta=c['hasta'], etapa=et))
 for et, arr in TN['creativos']['youtube'].items():

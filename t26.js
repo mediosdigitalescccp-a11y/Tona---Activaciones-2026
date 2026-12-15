@@ -16,7 +16,7 @@
   const tipFor = (box) => { let t = box.querySelector(':scope > .tip'); if (!t) { t = document.createElement('div'); t.className = 'tip'; box.append(t); } return {
     show(ev, html) { t.innerHTML = html; const r = box.getBoundingClientRect(); let x = ev.clientX - r.left + 12; t.style.opacity = 1; const w = t.offsetWidth; if (x + w > r.width) x = Math.max(0, ev.clientX - r.left - w - 12); t.style.left = x + 'px'; t.style.top = (ev.clientY - r.top + 12) + 'px'; },
     hide() { t.style.opacity = 0; } }; };
-  const alcLbl = (t, can) => (can === 'google' ? 'Usuarios únicos' : 'Alcance') + (t.alc_tipo === 'mensual' ? ' promedio mensual' : t.alc_tipo === 'promedio' ? ' promedio por campaña' : '');
+  const alcLbl = (t, can) => (can === 'google' ? 'Usuarios únicos' + (t.alc_tipo === 'etapa' ? ' YouTube' : '') : 'Alcance') + (t.alc_tipo === 'mensual' ? ' promedio mensual' : t.alc_tipo === 'promedio' ? ' promedio por campaña' : t.alc_tipo === 'etapa' ? ' promedio por etapa' : '');
   const TXT = {
     lata: 'Lanzamiento y mantenimiento de la lata de Toña, con su dinámica de premios',
     mundial: 'Promociones, quiniela y cápsulas durante la Copa Mundial',
@@ -33,7 +33,7 @@
 
   const kv = (rows) => `<div class="kv">${rows.filter(Boolean).map(([k, v]) => `<span>${k}</span><b class="num">${v}</b>`).join('')}</div>`;
   const platBox = (t, can) => t ? `<div class="t26-pl ${can}"><div class="t26-plh">${IC[can]}<b>${can === 'meta' ? 'Meta' : 'Google'}</b><small>${can === 'meta' ? 'Facebook e Instagram' : (t.nota ? 'YouTube y Display' : 'YouTube')}</small></div>` + kv([
-      [alcLbl(t, can), F.int(t.alc)], [t.alc_tipo === 'mensual' ? 'Frecuencia promedio mensual' : 'Frecuencia' + (t.alc_tipo === 'promedio' ? ' promedio' : ''), F.d2(t.frec)], ['Impresiones', F.int(t.imp)], ['Inversión', F.usd(t.costo)], ['CPM', F.usd(t.cpm)],
+      [alcLbl(t, can), F.int(t.alc)], [t.alc_tipo === 'mensual' ? 'Frecuencia promedio mensual' : t.alc_tipo === 'etapa' ? 'Frecuencia YouTube promedio por etapa' : 'Frecuencia' + (t.alc_tipo === 'promedio' ? ' promedio' : ''), F.d2(t.frec)], t.disp_alc ? ['Usuarios únicos Display', F.int(t.disp_alc)] : null, t.disp_frec ? ['Frecuencia Display', F.d2(t.disp_frec)] : null, ['Impresiones', F.int(t.imp)], ['Inversión', F.usd(t.costo)], ['CPM', F.usd(t.cpm)],
       can === 'meta' && t.inter >= 100 ? ['Interacciones', F.int(t.inter)] : null, can === 'meta' && t.inter >= 100 ? ['Tasa de interacción', F.pct1(t.inter / t.imp)] : null,
       t.views >= 100 ? [can === 'meta' ? 'Reproducciones de video' : 'Views', F.int(t.views)] : null, can === 'google' && t.views >= 100 ? ['Costo por view', '$' + nf(4).format(t.costo / t.views)] : null,
       t.clics >= 100 ? ['Clics', F.int(t.clics)] : null]) + `</div>` : '';
@@ -74,7 +74,7 @@
       <div><small>Interacciones</small><b class="num">${F.int(TM.inter)}</b><span>Tasa ${F.pct1(TM.inter / TM.imp)}</span></div>
       <div><small>Inversión</small><b class="num">${F.usd(TM.costo)}</b><span>${F.int(TM.views)} reproducciones</span></div></div></div>
     <div class="t26-tl google"><div class="t26-plh">${IC.google}<b>Google</b><small>YouTube y Display</small></div><div class="t26-g">
-      <div><small>Mayor alcance (usuarios únicos)</small><b class="num">${F.int(bestG.google.alc)}</b><span>${esc(bestG.nombre)}</span></div>
+      <div><small>Mayor alcance (usuarios únicos)</small><b class="num">${F.int(bestG.google.alc)}</b><span>${esc(bestG.nombre)}${bestG.google.alc_tipo === 'etapa' ? ' · YouTube, promedio por etapa' : ''}</span></div>
       <div><small>Impresiones</small><b class="num">${F.int(TG.imp)}</b><span>CPM ${F.usd(TG.costo / TG.imp * 1000)}</span></div>
       <div><small>Views</small><b class="num">${F.int(TG.views)}</b><span>Costo por view $${nf(4).format(TG.costo / TG.views)}</span></div>
       <div><small>Inversión</small><b class="num">${F.usd(TG.costo)}</b><span>${F.int(TG.clics)} clics</span></div></div></div>
