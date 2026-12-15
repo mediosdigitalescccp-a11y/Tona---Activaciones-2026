@@ -598,6 +598,12 @@ details.notes summary { color: var(--amber-d); }
 .blk .ch-tiles[style*="--n:1"] .kv b { padding-right: 18px; border-right: 1px solid rgba(224,138,0,.3); }
 .blk .ch-tiles[style*="--n:1"] .kv b:nth-of-type(3n) { border-right: 0; padding-right: 0; }
 @media (max-width: 900px) { .blk .ch-tiles[style*="--n:1"] .kv { grid-template-columns: repeat(2, minmax(0, 1fr) auto); } .blk .ch-tiles[style*="--n:1"] .kv b:nth-of-type(3n) { border-right: 1px solid rgba(224,138,0,.3); padding-right: 18px; } .blk .ch-tiles[style*="--n:1"] .kv b:nth-of-type(2n) { border-right: 0; padding-right: 0; } }
+@media (min-width: 1181px) { .blk .ch-tiles[style*="--n:3"] > :last-child:nth-child(3n+1):not(:first-child) { grid-column: 1 / -1; }
+  .blk .ch-tiles[style*="--n:3"] > :last-child:nth-child(3n+1):not(:first-child) .kv { grid-template-columns: repeat(3, minmax(0, 1fr) auto); column-gap: 18px; row-gap: 8px; }
+  .blk .ch-tiles[style*="--n:3"] > :last-child:nth-child(3n+1):not(:first-child) .kv b { padding-right: 18px; border-right: 1px solid rgba(224,138,0,.3); }
+  .blk .ch-tiles[style*="--n:3"] > :last-child:nth-child(3n+1):not(:first-child) .kv b:nth-of-type(3n) { border-right: 0; padding-right: 0; } }
+@media (min-width: 761px) and (max-width: 1180px) { .blk .ch-tiles:not([style*="--n:1"]) > :last-child:nth-child(odd):not(:first-child) .kv { grid-template-columns: repeat(2, minmax(0, 1fr) auto); column-gap: 18px; }
+  .blk .ch-tiles:not([style*="--n:1"]) > :last-child:nth-child(odd):not(:first-child) .kv b:nth-of-type(odd) { padding-right: 18px; border-right: 1px solid rgba(224,138,0,.3); } }
 @media (max-width: 520px) { .blk .ch-tiles[style*="--n:1"] .kv { grid-template-columns: 1fr auto; } .blk .ch-tiles[style*="--n:1"] .kv b { border-right: 0 !important; padding-right: 0 !important; } }
 </style>
 <style>*{-webkit-hyphens:none!important;-ms-hyphens:none!important;hyphens:none!important}.jx{text-align:justify!important}
@@ -697,7 +703,7 @@ body::before { background: linear-gradient(90deg, rgba(36,19,10,.55), rgba(36,19
   </aside>
 </div>
 
-<script src="datos.js?v=30"></script>
+<script src="datos.js?v=31"></script>
 <script>
 (() => {
   const D = window.TA_DATA, R = D.diario, CA = D.campanas;
@@ -706,7 +712,7 @@ body::before { background: linear-gradient(90deg, rgba(36,19,10,.55), rgba(36,19
     { id: 'boost', nombre: 'Boost de contenido', c: 'var(--e1)', n: '1', txt: 'Publicaciones orgánicas de la marca potenciadas con pauta cada mes' },
     { id: 'astro', nombre: 'Astro Awards', c: 'var(--e2)', n: '2', txt: 'Premiación Astro Awards y el boost de su contenido' },
     { id: 'cerveza', nombre: 'Día de la Cerveza', c: 'var(--e3)', n: '3', txt: 'Celebración del Día Internacional de la Cerveza' },
-    { id: 'sabor', nombre: 'Toña Sabor', c: 'var(--e4)', n: '4', txt: 'Ruta gastronómica Toña Sabor en Granada, Masaya y León' },
+    { id: 'sabor', nombre: 'Toña Sabor', c: 'var(--e4)', n: '4', txt: 'Ruta gastronómica Toña Sabor en Granada, Masaya, León y Estelí' },
     { id: 'conciertos', nombre: 'Conciertos', c: 'var(--e5)', n: '5', txt: 'Conciertos de Romeo Santos y Prince Royce, Ozuna y Beéle con Toña, con sus dinámicas y recaps' }
   ];
   const GC = Object.fromEntries(ET.map((e) => [e.id, e.c]));
@@ -760,7 +766,7 @@ body::before { background: linear-gradient(90deg, rgba(36,19,10,.55), rgba(36,19
     const astro = campsOf('astro'), ap = astro.find((c) => /Premio/.test(c.nombre)) || astro[0];
     const eng = CA.filter((c) => c.objetivo !== 'Alcance'), rch = CA.filter((c) => c.objetivo === 'Alcance'), erOf = (cs) => { const t = T(cs); return t.inter / t.imp; };
     const bestEng = [...eng].sort((a, b) => er(b) - er(a))[0];
-    const sabor = campsOf('sabor'), DEPC = { Granada: 'Granada', Masaya: 'Masaya', León: 'León' };
+    const sabor = campsOf('sabor'), DEPC = { Granada: 'Granada', Masaya: 'Masaya', León: 'León', Estelí: 'Estelí' };
     const loc = sabor.filter((c) => c.objetivo === 'Alcance').map((c) => { const city = c.nombre.split('· ')[1], reg = (D.audiencia[c.id] || {}).region || [], tot = reg.reduce((s, x) => s + x[1], 0), own = reg.find((x) => x[0].startsWith(DEPC[city] || city)); return { city, sh: own && tot ? own[1] / tot : 0 }; }).sort((a, b) => b.sh - a.sh);
     const cer = campsOf('cerveza')[0], cerT = TC(cer), cons = campsOf('conciertos'), con = cons.find((c) => /Ozuna/.test(c.nombre)) || cons[0], rsp = cons.find((c) => /^Concierto Romeo/.test(c.nombre)) || con, recs = cons.filter((c) => /^Recap/.test(c.nombre));
     const ageSh = (c, k) => { const a = ((D.audiencia[c.id] || {}).edad || []).filter((x) => x[0] !== 'Unknown'), t = a.reduce((s, x) => s + x[1], 0), v = a.find((x) => x[0] === k); return v && t ? v[1] / t : 0; };

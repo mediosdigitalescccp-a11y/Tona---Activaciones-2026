@@ -26,6 +26,7 @@ U = [
     ('conciertos', 'Recap concierto Beéle', None, r'RECAP_BEELE', 'CCN_ENG_TOÑA_CONTENIDO_RECAP_BEELE'),
     ('sabor', 'Toña Sabor · León', r'RCH_TOÑA_SABOR_LEÓN', None, 'CCN_TOÑA_RCH_TOÑA_SABOR_LEÓN_NOV_2026'),
     ('sabor', 'Toña Sabor · Contenido León', None, r'ENG_TS_LEON', 'CCN_TOÑA_ENG_TS_LEON_NOV_2026'),
+    ('sabor', 'Toña Sabor · Estelí', r'RCH_TOÑA_SABOR_ESTEL', None, 'CCN_TOÑA_RCH_TOÑA_SABOR_ESTELÍ_DIC_2026'),
     ('boost', 'Boost de contenido · Noviembre', None, r'ENG_CONTENIDO_(FB|IG)$', 'CCN_TOÑA_ENG_CONTENIDO_FB y CCN_TOÑA_ENG_CONTENIDO_IG'),
 ]
 def unidad(c, a):
