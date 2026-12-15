@@ -67,7 +67,7 @@ cl.sort(key=lambda o: o['desde'])
 IMG = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'imagenes.json')))
 for o in cre.values(): o['img'] = IMG.get(o.pop('old') + '|' + o['anuncio'], '')
 A = {c: {k: sorted(([n] + v for n, v in d.items()), key=lambda x: -x[1]) for k, d in a.items()} for c, a in aud.items()}
-data = {'actualizado': max(d['fecha'] for d in diario), 'corte': '2026-12-11', 'campanas': cl, 'diario': diario, 'creativos': list(cre.values()), 'audiencia': A}
+data = {'actualizado': max(d['fecha'] for d in diario), 'corte': max(d['fecha'] for d in diario), 'campanas': cl, 'diario': diario, 'creativos': list(cre.values()), 'audiencia': A}
 open(out, 'w').write('window.TA_DATA = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
 for o in cl: print(o['grupo'], o['nombre'], o['desde'], o['hasta'], o['dias'], int(o['alcance']), o['frecuencia'], o['cpm'])
 print(len(diario), 'filas diarias,', len(cre), 'creativos,', sum(1 for o in cre.values() if not o['img']), 'sin imagen')
