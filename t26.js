@@ -16,7 +16,7 @@
   const tipFor = (box) => { let t = box.querySelector(':scope > .tip'); if (!t) { t = document.createElement('div'); t.className = 'tip'; box.append(t); } return {
     show(ev, html) { t.innerHTML = html; const r = box.getBoundingClientRect(); let x = ev.clientX - r.left + 12; t.style.opacity = 1; const w = t.offsetWidth; if (x + w > r.width) x = Math.max(0, ev.clientX - r.left - w - 12); t.style.left = x + 'px'; t.style.top = (ev.clientY - r.top + 12) + 'px'; },
     hide() { t.style.opacity = 0; } }; };
-  const alcLbl = (t, can) => (can === 'google' ? 'Usuarios únicos' + (t.alc_tipo === 'etapa' ? ' YouTube' : '') : 'Alcance') + (t.alc_tipo === 'mensual' ? ' promedio mensual' : t.alc_tipo === 'promedio' ? ' promedio por campaña' : t.alc_tipo === 'etapa' ? ' promedio por etapa' : '');
+  const alcLbl = (t, can) => (can === 'google' ? 'Usuarios únicos' + (t.alc_tipo === 'etapa' ? ' YouTube' : '') : 'Alcance') + (t.alc_tipo === 'mensual' ? ' promedio mensual' : t.alc_tipo === 'promedio' ? ' promedio por tipo de activación' : t.alc_tipo === 'etapa' ? ' promedio por etapa' : '');
   const TXT = {
     lata: 'Lanzamiento y mantenimiento de la lata de Toña, con su dinámica de premios',
     mundial: 'Promociones, quiniela y cápsulas durante la Copa Mundial',
@@ -61,6 +61,18 @@
   const bindSeg = (id, fn) => { const el = document.getElementById(id); el.addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (!b) return; el.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); fn(b.dataset.k); }); fn(el.querySelector('button').dataset.k); };
   const MET = { imp: ['Impresiones', F.M], costo: ['Inversión', (v, full) => full ? F.usd(v) : '$' + F.M(v)], views: ['Views y reproducciones', F.M] };
 
+  // ---------- Primer vistazo ----------
+  const DSP = D.display;
+  const avgA = (k) => { const cs = CA.filter((c) => c[k]); return [cs.reduce((x, c) => x + c[k].alc, 0) / cs.length, cs.length]; };
+  const [aM, nM] = avgA('meta'), [aG, nG] = avgA('google');
+  const vEl = document.getElementById('vistazo');
+  if (vEl) vEl.innerHTML = `<div class="vist-h"><small>Toña 2026 · Meta y Google</small><h2>Resultados del año de un vistazo</h2><p>${rg(R[0].fecha, D.actualizado)} · ${CA.length} frentes de pauta</p></div>
+    <div class="vist-g">
+      <div><small>Impresiones</small><b class="num">${F.int(TT.imp)}</b><span>Meta ${F.M(TM.imp)} · Google ${F.M(TG.imp)}</span></div>
+      <div><small>Alcance promedio en Meta</small><b class="num">${F.int(aM)}</b><span>Promedio de ${nM} frentes de pauta; no se suma</span></div>
+      <div><small>Usuarios únicos promedio en Google</small><b class="num">${F.int(aG)}</b><span>Promedio de ${nG} frentes de pauta; no se suma</span></div>
+      <div><small>Reproducciones y views</small><b class="num">${F.int(TM.views + TG.views)}</b><span>Meta ${F.M(TM.views)} · YouTube ${F.M(TG.views)}</span></div></div>`;
+
   // ---------- Capítulo resumen Toña 2026 ----------
   const meses = [...new Set(R.map((r) => r.fecha.slice(0, 7)))].sort();
   const root = document.getElementById('t26');
@@ -72,13 +84,20 @@
       <div><small>Mayor alcance</small><b class="num">${F.int(bestM.meta.alc)}</b><span>${esc(bestM.nombre)}</span></div>
       <div><small>Impresiones</small><b class="num">${F.int(TM.imp)}</b><span>CPM ${F.usd(TM.costo / TM.imp * 1000)}</span></div>
       <div><small>Interacciones</small><b class="num">${F.int(TM.inter)}</b><span>Tasa ${F.pct1(TM.inter / TM.imp)}</span></div>
-      <div><small>Inversión</small><b class="num">${F.usd(TM.costo)}</b><span>${F.int(TM.views)} reproducciones</span></div></div></div>
+      <div><small>Inversión</small><b class="num">${F.usd(TM.costo)}</b><span>${F.pct1(TM.costo / TT.costo)} de la inversión del año</span></div>
+      <div class="w"><small>Reproducciones de video</small><b class="num">${F.int(TM.views)}</b><span>Facebook e Instagram, en el año</span></div></div></div>
     <div class="t26-tl google"><div class="t26-plh">${IC.google}<b>Google</b><small>YouTube y Display</small></div><div class="t26-g">
       <div><small>Mayor alcance (usuarios únicos)</small><b class="num">${F.int(bestG.google.alc)}</b><span>${esc(bestG.nombre)}${bestG.google.alc_tipo === 'etapa' ? ' · YouTube, promedio por etapa' : ''}</span></div>
       <div><small>Impresiones</small><b class="num">${F.int(TG.imp)}</b><span>CPM ${F.usd(TG.costo / TG.imp * 1000)}</span></div>
       <div><small>Views</small><b class="num">${F.int(TG.views)}</b><span>Costo por view $${nf(4).format(TG.costo / TG.views)}</span></div>
-      <div><small>Inversión</small><b class="num">${F.usd(TG.costo)}</b><span>${F.int(TG.clics)} clics</span></div></div></div>
-    <div class="t26-tot"><small>Total Toña 2026 · Meta y Google</small><b class="num">${F.int(TT.imp)}</b><span>impresiones</span><b class="num">${F.usd(TT.costo)}</b><span>inversión en plataforma · CPM ${F.usd(TT.costo / TT.imp * 1000)}</span></div>
+      <div><small>Inversión</small><b class="num">${F.usd(TG.costo)}</b><span>${F.pct1(TG.costo / TT.costo)} de la inversión del año</span></div>
+      <div class="w"><small>Clics</small><b class="num">${F.int(TG.clics)}</b><span>CTR ${nf(2).format(TG.clics / TG.imp * 100)}% · YouTube y Display</span></div></div></div>
+    ${DSP ? `<div class="t26-tl disp"><div class="t26-plh"><svg viewBox="0 0 24 20" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 18.5h8M12 14.5v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b>Display</b><small>Google Display Network</small></div><div class="t26-g">
+      <div><small>Usuarios únicos</small><b class="num">${F.int(DSP.alc)}</b><span>Frecuencia ${F.d2(DSP.frec)}</span></div>
+      <div><small>Impresiones</small><b class="num">${F.int(DSP.imp)}</b><span>CPM ${F.usd(DSP.costo / DSP.imp * 1000)}</span></div>
+      <div><small>Clics</small><b class="num">${F.int(DSP.clics)}</b><span>CTR ${nf(2).format(DSP.clics / DSP.imp * 100)}%</span></div>
+      <div><small>Inversión</small><b class="num">${F.usd(DSP.costo)}</b><span>${F.pct1(DSP.costo / TG.costo)} de la inversión en Google</span></div>
+      <div class="w"><small>Campaña activa</small><b class="t">${esc(DSP.camp)}</b><span>${rg(DSP.desde, DSP.hasta)} · única activación de Display en el año</span></div></div></div>` : ''}
   </section>
   <section class="card" id="t26-camps" style="margin-top:var(--gap)"><div class="blk-t" style="--c:#c8202f">Resultados por campaña <small>Meta y Google por separado; el alcance no se suma entre campañas ni plataformas</small></div>
     <div class="t26-cs">${CA.map((c) => `<a class="t26-c" href="#${c.id === 'activaciones' ? 'global' : 'c-' + c.id}" style="--c:${COL[c.id]}"><div class="t26-ch"><b>${esc(c.nombre)}</b><small>${rg(c.desde, c.hasta)}</small></div>

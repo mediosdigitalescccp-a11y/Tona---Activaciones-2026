@@ -104,6 +104,11 @@ _dp = [v for k, v in rs.get('display', {}).items() if k != 'global']
 C['celebremos']['google'] = dict(alc=sum(x[0] for x in _yt) / len(_yt), frec=sum(x[1] for x in _yt) / len(_yt), cpm=sum(x[2] for x in _yt) / len(_yt),
                                  alc_tipo='etapa', n=len(_yt), nota='YouTube y Display',
                                  disp_alc=_dp[0][0] if _dp else None, disp_frec=_dp[0][1] if _dp else None)
+# Display (Google Display Network): solo Celebremos Nicaragua · Colecciona
+_gd = [d for d in TN['diario'] if d['canal'] == 'Display']
+DISPLAY = dict(camp='Celebremos Nicaragua · Colecciona', imp=sum(d['impresiones'] for d in _gd), clics=sum(d.get('clics', 0) for d in _gd),
+               costo=round(sum(d['costo'] for d in _gd), 2), desde=min(d['fecha'] for d in _gd), hasta=max(d['fecha'] for d in _gd),
+               alc=_dp[0][0] if _dp else None, frec=_dp[0][1] if _dp else None) if _gd else None
 for et, arr in TN['creativos']['meta'].items():
     for c in arr: cre.append(dict(camp='celebremos', canal='Meta', nombre=c['anuncio'], img='', imp=c['impresiones'], desde=c['desde'], hasta=c['hasta'], etapa=et))
 for et, arr in TN['creativos']['youtube'].items():
@@ -133,7 +138,7 @@ for k in ['lata', 'mundial', 'hipica', 'celebremos', 'activaciones']:
         o[key] = t
     camps.append(o)
 
-data = dict(actualizado=max(d['fecha'] for d in diario), campanas=camps, diario=sorted(diario, key=lambda d: (d['fecha'], d['camp'], d['canal'])), creativos=cre)
+data = dict(actualizado=max(d['fecha'] for d in diario), campanas=camps, display=DISPLAY, diario=sorted(diario, key=lambda d: (d['fecha'], d['camp'], d['canal'])), creativos=cre)
 open(out, 'w').write('window.T26 = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
 for o in camps:
     print(o['nombre'], o['desde'], o['hasta'])
