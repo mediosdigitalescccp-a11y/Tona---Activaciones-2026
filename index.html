@@ -236,7 +236,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
 .exec-k { display: block; font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
 .exec h3 { font-size: 26px; font-weight: 900; color: #fff; margin: 4px 0 18px; max-width: calc(100% - 130px); }
 .exec .find { background: rgba(255,255,255,.96); color: var(--fg); border-left-width: 5px; box-shadow: 0 8px 20px rgba(0,0,0,.22); text-align: justify; display: flex; flex-direction: column; justify-content: flex-start; padding: 16px 18px; }
-@supports (grid-template-rows: subgrid) { .exec .find { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; align-content: start; } .exec .find .find-a { align-self: start; } }
+@supports (grid-template-rows: subgrid) { .exec .find { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; align-content: start; } .exec .find .find-a { align-self: start; } }
 .exec .find small { text-align: center; font-size: 11.5px; margin-bottom: 8px; }
 .exec .find .find-a { text-align: justify; }
 .exec .find .find-t { margin: 0; }
@@ -709,19 +709,27 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 .t26-g .w { grid-column: 1 / -1; }
 .t26-tiles .t26-g b { font-size: clamp(15px, 1.3vw, 20px); }
 .t26-g b.t { font-size: 14px; line-height: 1.3; }
-.vist { margin-top: var(--gap); border-radius: var(--radius); padding: 20px 24px; color: #fff; display: grid; grid-template-columns: minmax(200px, .7fr) 3.3fr; gap: 18px 24px; align-items: center;
+.vist { margin-top: var(--gap); border-radius: var(--radius); padding: 20px 24px; color: #fff; display: grid; grid-template-columns: 1fr; gap: 14px;
   background: linear-gradient(135deg, var(--tv) 0%, var(--tv-d) 70%, var(--tr-d) 100%), var(--rombos); border: 1px solid rgba(242,180,15,.45); box-shadow: 0 12px 28px rgba(0,0,0,.25); }
 .vist-h small { display: block; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--to); }
-.vist-h h2 { font-size: clamp(20px, 2vw, 26px); font-weight: 900; line-height: 1.15; margin: 6px 0; color: #fff; }
+.vist-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.vist-h small { flex-basis: 100%; }
+.vist-h h2 { font-size: clamp(20px, 2vw, 26px); font-weight: 900; line-height: 1.15; margin: 0; color: #fff; }
 .vist-h p { font-size: 12.5px; color: rgba(255,255,255,.82); margin: 0; }
-.vist-g { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.vist-g { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
 .vist-g div { background: rgba(255,255,255,.08); border: 1px solid rgba(242,180,15,.35); border-radius: 14px; padding: 14px 16px; min-width: 0; }
 .vist-g small { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--to); line-height: 1.25; }
 .vist-g b { display: block; font-size: clamp(18px, 1.6vw, 24px); font-weight: 900; margin-top: 6px; color: #fff; }
 .vist-g span { display: block; font-size: 11.5px; color: rgba(255,255,255,.82); margin-top: 3px; }
-@media (max-width: 1280px) { .t26-tiles { grid-template-columns: 1fr 1fr !important; } .t26-tl.disp { grid-column: 1 / -1; } .t26-tl.disp .t26-g { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: auto; } .vist { grid-template-columns: 1fr; } }
-@media (max-width: 900px) { .t26-tiles { grid-template-columns: 1fr !important; } .t26-tl.disp .t26-g { grid-template-columns: repeat(2, minmax(0, 1fr)); } .vist-g { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1280px) { .t26-tiles { grid-template-columns: 1fr 1fr !important; } .t26-tl.disp { grid-column: 1 / -1; } .t26-tl.disp .t26-g { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: auto; } }
+@media (max-width: 900px) { .t26-tiles { grid-template-columns: 1fr !important; } .t26-tl.disp .t26-g { grid-template-columns: repeat(2, minmax(0, 1fr)); } .vist-g { grid-template-columns: repeat(2, minmax(0, 1fr)); } .vist-g div:last-child { grid-column: 1 / -1; } }
 @media (max-width: 520px) { .vist { padding: 16px; } .vist-g { gap: 8px; } .vist-g div { padding: 10px 10px; } .vist-g b { font-size: 16px; } }
+</style>
+<style id="find-k">
+.find-k { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; margin: 2px 0 8px; }
+.find-k b { font-size: clamp(24px, 2.2vw, 30px); font-weight: 900; line-height: 1; color: var(--c); }
+.find-k span { font-size: 11.5px; font-weight: 700; color: rgba(40,25,10,.7); }
+.exec .find .find-k { justify-content: center; }
 </style>
 </head>
 <body>
@@ -818,7 +826,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 
 <script src="datos.js?v=37"></script>
 <script src="datos26.js?v=4"></script>
-<script src="hallazgos.js?v=3"></script>
+<script src="hallazgos.js?v=5"></script>
 <script>
 (() => {
   const D = window.TA_DATA, R = D.diario, CA = D.campanas;
@@ -901,7 +909,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
       ['Instagram y Facebook', 'var(--e4)', `Instagram generó el <b>${F.pct(PL.IG.e / (PL.IG.e + PL.FB.e))}</b> de las interacciones con el ${F.pct(PL.IG.i / (PL.IG.i + PL.FB.i))} de las impresiones; su tasa de interacción es <b>${F.pct1(PL.IG.e / PL.IG.i)}</b>, frente a ${F.pct1(PL.FB.e / PL.FB.i)} en Facebook.`, 'Usar Instagram para la conversación y los videos, y Facebook para ampliar el alcance de cada activación.'],
       ['Momentos de consumo', 'var(--e1)', `De jueves a sábado se concentra el <b>${F.pct(WK.f)}</b> de las interacciones de todo el año. Son los días previos y de consumo del fin de semana, cuando la audiencia está más dispuesta a hablar de cerveza.`, 'Programar los picos de inversión de jueves a sábado y acompañar fiestas, conciertos y eventos con piezas de consumo.'],
     ];
-    document.getElementById('finds').innerHTML = ((window.HALLAZGOS && window.HALLAZGOS()) || cards).map(([k, c, t, o]) => `<div class="find" style="--c:${c}"><small>${k}</small><p class="find-t">${t}</p><p class="find-a"><b>Oportunidad:</b> ${o}</p></div>`).join('');
+    document.getElementById('finds').innerHTML = ((window.HALLAZGOS && window.HALLAZGOS()) || cards).map(([k, c, t, o, n, l]) => `<div class="find" style="--c:${c}"><small>${k}</small>${n ? `<div class="find-k"><b>${n}</b><span>${l}</span></div>` : ''}<p class="find-t">${t}</p><p class="find-a"><b>Oportunidad:</b> ${o}</p></div>`).join('');
   }
 
   // Alcance por campaña
@@ -1046,6 +1054,6 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 
 <!-- Textos justificados y sin guiones -->
 
-<script src="t26.js?v=7"></script>
+<script src="t26.js?v=8"></script>
 </body>
 </html>

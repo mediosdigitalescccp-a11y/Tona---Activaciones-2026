@@ -72,7 +72,8 @@
       <div><small>Impresiones</small><b class="num">${F.int(TT.imp)}</b><span>Meta ${F.M(TM.imp)} · Google ${F.M(TG.imp)}</span></div>
       <div><small>Alcance promedio en Meta</small><b class="num">${F.int(aM)}</b><span>Promedio de ${nM} frentes de pauta; no se suma</span></div>
       <div><small>Usuarios únicos promedio en Google</small><b class="num">${F.int(aG)}</b><span>Promedio de ${nG} frentes de pauta; no se suma</span></div>
-      <div><small>Reproducciones y views</small><b class="num">${F.int(TM.views + TG.views)}</b><span>Meta ${F.M(TM.views)} · YouTube ${F.M(TG.views)}</span></div></div>`;
+      <div><small>Reproducciones y views</small><b class="num">${F.int(TM.views + TG.views)}</b><span>Meta ${F.M(TM.views)} · YouTube ${F.M(TG.views)}</span></div>
+      <div><small>Inversión total del año</small><b class="num">${F.usd(TT.costo)}</b><span>Consumo en plataformas · Meta ${F.usd(TM.costo)} y Google ${F.usd(TG.costo)}</span></div></div>`;
 
   // ---------- Capítulo resumen Toña 2026 ----------
   const meses = [...new Set(R.map((r) => r.fecha.slice(0, 7)))].sort();
