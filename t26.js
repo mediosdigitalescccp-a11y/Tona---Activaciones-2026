@@ -67,11 +67,11 @@
   const [aM, nM] = avgA('meta'), [aG, nG] = avgA('google');
   const YT = DSP ? { imp: TG.imp - DSP.imp, clics: TG.clics - DSP.clics, costo: TG.costo - DSP.costo, views: TG.views } : TG;
   const vEl = document.getElementById('vistazo');
-  if (vEl) vEl.innerHTML = `<div class="vist-h"><small>Toña 2026 · Meta y Google</small><h2>Resultados del año de un vistazo</h2><p>${rg(R[0].fecha, D.actualizado)} · ${CA.length} frentes de pauta</p></div>
+  if (vEl) vEl.innerHTML = `<div class="vist-h"><small>Toña 2026 · Meta y Google</small><h2>Resultados del año de un vistazo</h2><p>${rg(R[0].fecha, D.actualizado)} · 4 campañas y activaciones de marca</p></div>
     <div class="vist-g">
       <div><small>Impresiones</small><b class="num">${F.int(TT.imp)}</b><span>Meta ${F.M(TM.imp)} · Google ${F.M(TG.imp)}</span></div>
-      <div><small>Alcance promedio en Meta</small><b class="num">${F.int(aM)}</b><span>Promedio de ${nM} frentes de pauta; no se suma</span></div>
-      <div><small>Usuarios únicos promedio en Google</small><b class="num">${F.int(aG)}</b><span>Promedio de ${nG} frentes de pauta; no se suma</span></div>
+      <div><small>Alcance promedio por campaña en Meta</small><b class="num">${F.int(aM)}</b><span>Promedio de las 4 campañas y las activaciones de marca; no se suma</span></div>
+      <div><small>Usuarios únicos promedio por campaña en YouTube</small><b class="num">${F.int(aG)}</b><span>Promedio de las ${nG} campañas con YouTube; no se suma</span></div>
       <div><small>Reproducciones y views</small><b class="num">${F.int(TM.views + TG.views)}</b><span>Meta ${F.M(TM.views)} · YouTube ${F.M(TG.views)}</span></div>
       <div><small>Inversión total del año</small><b class="num">${F.usd(TT.costo)}</b><span>Consumo en plataformas · Meta ${F.usd(TM.costo)} y Google ${F.usd(TG.costo)}</span></div></div>`;
 
@@ -79,7 +79,7 @@
   const meses = [...new Set(R.map((r) => r.fecha.slice(0, 7)))].sort();
   const root = document.getElementById('t26');
   root.innerHTML = `
-  <header class="camp-h" id="t26-h" style="--c:#c8202f"><span class="camp-n">★</span><div><small>Toña 2026 · Meta y Google</small><h2>Campañas y activaciones</h2><p>${rg(R[0].fecha, D.actualizado)} · Destapa la Lata, Mundial, Hípica, Celebremos Nicaragua y las activaciones de marca</p></div><span class="camp-st">${CA.length} frentes</span>
+  <header class="camp-h" id="t26-h" style="--c:#c8202f"><span class="camp-n">★</span><div><small>Toña 2026 · Meta y Google</small><h2>Campañas y activaciones</h2><p>${rg(R[0].fecha, D.actualizado)} · Destapa la Lata, Mundial, Hípica, Celebremos Nicaragua y las activaciones de marca</p></div><span class="camp-st">4 campañas y activaciones</span>
     <nav class="camp-nav" aria-label="Secciones de Toña 2026"><a href="#t26-tiles">Cifras del año</a><a href="#t26-camps">Resultados por campaña</a><a href="#t26-mes">Inversión e impresiones por mes</a>${NEW.map((k) => `<a href="#c-${k}">${CB[k].nombre}</a>`).join('')}<a href="#global">Activaciones</a></nav></header>
   <section class="t26-tiles" id="t26-tiles" aria-label="Cifras del año">
     <div class="t26-tl meta"><div class="t26-plh">${IC.meta}<b>Meta</b><small>Facebook e Instagram</small></div><div class="t26-g">
@@ -103,7 +103,7 @@
   </section>
   <section class="card" id="t26-camps" style="margin-top:var(--gap)"><div class="blk-t" style="--c:#c8202f">Resultados por campaña <small>Meta y Google por separado; el alcance no se suma entre campañas ni plataformas</small></div>
     <div class="t26-cs">${CA.map((c) => `<a class="t26-c" href="#${c.id === 'activaciones' ? 'global' : 'c-' + c.id}" style="--c:${COL[c.id]}"><div class="t26-ch"><b>${esc(c.nombre)}</b><small>${rg(c.desde, c.hasta)}</small></div>
-      <div class="t26-cm">${['meta', 'google'].map((k) => c[k] ? `<div class="t26-mini ${k}"><span>${IC[k]}${k === 'meta' ? 'Meta' : 'Google'}</span><b class="num">${F.int(c[k].alc)}</b><small>${alcLbl(c[k], k).toLowerCase()}</small><em>${F.M(c[k].imp)} imp. · ${F.usd(c[k].costo)}</em></div>` : `<div class="t26-mini off"><span>${IC[k]}Google</span><small>Solo pauta en Meta</small></div>`).join('')}</div></a>`).join('')}</div></section>
+      <div class="t26-cm">${['meta', 'google'].map((k) => c[k] ? `<div class="t26-mini ${k}"><span>${IC[k]}${k === 'meta' ? 'Meta' : 'Google'}</span><b class="num">${F.int(c[k].alc)}</b><small>${alcLbl(c[k], k).toLowerCase()}</small>${c[k].disp_alc ? `<small>Display: <strong style="font-weight:800">${F.int(c[k].disp_alc)}</strong> usuarios únicos (una etapa)</small>` : ''}${c[k].disp_alc && DSP ? `<em>YouTube: ${F.M(c[k].imp - DSP.imp)} imp. · ${F.usd(c[k].costo - DSP.costo)}</em><em>Display: ${F.M(DSP.imp)} imp. · ${F.usd(DSP.costo)}</em>` : `<em>${F.M(c[k].imp)} imp. · ${F.usd(c[k].costo)}</em>`}</div>` : `<div class="t26-mini off"><span>${IC[k]}Google</span><small>Solo pauta en Meta</small></div>`).join('')}</div></a>`).join('')}</div></section>
   <section class="card" id="t26-mes" style="margin-top:var(--gap)"><div class="blk-t" style="--c:#c8202f">Inversión e impresiones por mes <small>Meta y Google</small></div>
     <div class="ctl" style="margin-top:10px">${seg('t26-mes-m', [['costo', 'Inversión'], ['imp', 'Impresiones']])}${seg('t26-mes-v', [['camp', 'Por campaña'], ['can', 'Por plataforma']])}</div><div id="t26-mes-k"></div><div class="t26-chart" id="t26-mes-c"></div></section>
   ${NEW.map((k) => { const c = CB[k]; return `
