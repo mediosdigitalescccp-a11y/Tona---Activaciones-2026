@@ -65,6 +65,7 @@
   const DSP = D.display;
   const avgA = (k) => { const cs = CA.filter((c) => c[k]); return [cs.reduce((x, c) => x + c[k].alc, 0) / cs.length, cs.length]; };
   const [aM, nM] = avgA('meta'), [aG, nG] = avgA('google');
+  const YT = DSP ? { imp: TG.imp - DSP.imp, clics: TG.clics - DSP.clics, costo: TG.costo - DSP.costo, views: TG.views } : TG;
   const vEl = document.getElementById('vistazo');
   if (vEl) vEl.innerHTML = `<div class="vist-h"><small>Toña 2026 · Meta y Google</small><h2>Resultados del año de un vistazo</h2><p>${rg(R[0].fecha, D.actualizado)} · ${CA.length} frentes de pauta</p></div>
     <div class="vist-g">
@@ -86,12 +87,12 @@
       <div><small>Interacciones</small><b class="num">${F.int(TM.inter)}</b><span>Tasa ${F.pct1(TM.inter / TM.imp)}</span></div>
       <div><small>Inversión</small><b class="num">${F.usd(TM.costo)}</b><span>${F.pct1(TM.costo / TT.costo)} de la inversión del año</span></div>
       <div class="w"><small>Reproducciones de video</small><b class="num">${F.int(TM.views)}</b><span>Facebook e Instagram, en el año</span></div></div></div>
-    <div class="t26-tl google"><div class="t26-plh">${IC.google}<b>Google</b><small>YouTube y Display</small></div><div class="t26-g">
+    <div class="t26-tl google"><div class="t26-plh">${IC.google}<b>Google</b><small>YouTube</small></div><div class="t26-g">
       <div><small>Mayor alcance (usuarios únicos)</small><b class="num">${F.int(bestG.google.alc)}</b><span>${esc(bestG.nombre)}${bestG.google.alc_tipo === 'etapa' ? ' · YouTube, promedio por etapa' : ''}</span></div>
-      <div><small>Impresiones</small><b class="num">${F.int(TG.imp)}</b><span>CPM ${F.usd(TG.costo / TG.imp * 1000)}</span></div>
-      <div><small>Views</small><b class="num">${F.int(TG.views)}</b><span>Costo por view $${nf(4).format(TG.costo / TG.views)}</span></div>
-      <div><small>Inversión</small><b class="num">${F.usd(TG.costo)}</b><span>${F.pct1(TG.costo / TT.costo)} de la inversión del año</span></div>
-      <div class="w"><small>Clics</small><b class="num">${F.int(TG.clics)}</b><span>CTR ${nf(2).format(TG.clics / TG.imp * 100)}% · YouTube y Display</span></div></div></div>
+      <div><small>Impresiones</small><b class="num">${F.int(YT.imp)}</b><span>CPM ${F.usd(YT.costo / YT.imp * 1000)}</span></div>
+      <div><small>Views</small><b class="num">${F.int(YT.views)}</b><span>Costo por view $${nf(4).format(YT.costo / YT.views)}</span></div>
+      <div><small>Inversión</small><b class="num">${F.usd(YT.costo)}</b><span>${F.pct1(YT.costo / TT.costo)} de la inversión del año</span></div>
+      <div class="w"><small>Clics</small><b class="num">${F.int(YT.clics)}</b><span>CTR ${nf(2).format(YT.clics / YT.imp * 100)}%</span></div></div></div>
     ${DSP ? `<div class="t26-tl disp"><div class="t26-plh"><svg viewBox="0 0 24 20" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 18.5h8M12 14.5v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b>Display</b><small>Google Display Network</small></div><div class="t26-g">
       <div><small>Usuarios únicos</small><b class="num">${F.int(DSP.alc)}</b><span>Frecuencia ${F.d2(DSP.frec)}</span></div>
       <div><small>Impresiones</small><b class="num">${F.int(DSP.imp)}</b><span>CPM ${F.usd(DSP.costo / DSP.imp * 1000)}</span></div>
