@@ -95,6 +95,7 @@ TN = jsdata(cel_js)
 for d in TN['diario']:
     can = 'Meta' if d['canal'] == 'Meta' else 'Google'
     add_day('celebremos', can, d['fecha'], d['impresiones'], d.get('interacciones', 0), d.get('views', 0) or d.get('reproducciones', 0), d.get('clics', 0), d['costo'])
+    if d['canal'] == 'Display': diario[-1]['red'] = 'Display'
 rs = TN['resumen']
 C['celebremos'] = dict(meta=dict(alc=rs['meta']['global'][0], frec=rs['meta']['global'][1], cpm=rs['meta']['global'][2], alc_tipo='total'),
                        google=None)
